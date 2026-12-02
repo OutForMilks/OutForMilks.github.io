@@ -13,7 +13,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap"
     />
-    <link rel="stylesheet" href="styles/home.css?v=3" />
+    <link rel="stylesheet" href="styles/home.css?v=6" />
   </head>
   <body>
     <header>
@@ -50,10 +50,17 @@
         </div>
       </div>
 
-      <div class="card" aria-hidden="true">
-        <!-- one animated image: the shield floating, flyers streaking past -->
-        <img class="shield" src="assets/images/shield-flyers.webp" width="640" height="512" alt="" />
-      </div>
+      <!-- click it: the glass cracks, shatters, then the shield comes back (js/home.js) -->
+      <button class="card" type="button" aria-label="Crack the shield">
+        <span class="stage">
+          <!-- one animated image: the shield floating, flyers streaking past -->
+          <img class="shield" src="assets/images/shield-flyers.webp" width="640" height="512" alt="" />
+          <span class="shards" aria-hidden="true"></span>
+          <svg class="cracks" viewBox="0 0 500 400" aria-hidden="true" focusable="false"></svg>
+        </span>
+      </button>
     </main>
+
+    <script src="js/home.js?v=4"></script>
   </body>
 </html>
