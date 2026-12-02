@@ -13,12 +13,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap"
     />
-    <link rel="stylesheet" href="styles/home.css?v=6" />
+    <link rel="stylesheet" href="styles/home.css?v=9" />
   </head>
   <body>
     <header>
       <nav class="site-nav" aria-label="Main">
-        <a class="brand" href="index.html"><img class="brand-logo" src="assets/images/logo.png" width="48" height="36" alt="" />stephen</a>
         <ul class="nav-links">
           <li><a href="index.html" aria-current="page">home</a></li>
           <li><a href="pages/cv.html#about">about</a></li>
@@ -52,6 +51,18 @@
 
       <!-- click it: the glass cracks, shatters, then the shield comes back (js/home.js) -->
       <button class="card" type="button" aria-label="Crack the shield">
+        <!-- once the shield breaks, Prime pops up behind it and says hi -->
+        <span class="cameo" aria-hidden="true">
+          <span class="prime-wrap">
+            <img class="prime" src="assets/images/prime.webp" width="864" height="1044" alt="" decoding="async" />
+            <!-- his waving arm: the forearm swings from the elbow, the hand from the wrist -->
+            <span class="prime-arm">
+              <img class="prime-hand" src="assets/images/prime-hand.webp" width="864" height="1044" alt="" decoding="async" />
+              <img src="assets/images/prime-arm.webp" width="864" height="1044" alt="" decoding="async" />
+            </span>
+            <img class="prime-hi" src="assets/images/prime-hi.webp" width="286" height="172" alt="" decoding="async" />
+          </span>
+        </span>
         <span class="stage">
           <!-- one animated image: the shield floating, flyers streaking past -->
           <img class="shield" src="assets/images/shield-flyers.webp" width="640" height="512" alt="" />
@@ -61,6 +72,6 @@
       </button>
     </main>
 
-    <script src="js/home.js?v=4"></script>
+    <script src="js/home.js?v=7"></script>
   </body>
 </html>

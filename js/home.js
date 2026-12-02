@@ -1,5 +1,6 @@
 // Home page: click the shield card and the glass cracks, a little more with
-// each hit, then shatters into shards that fly apart, then the shield comes back.
+// each hit, then shatters into shards that fly apart. Superboy-Prime pops up
+// behind the broken glass and says hi, ducks back down, and the shield returns.
 //
 // To look real, the picture itself breaks: from the first hit the shield is
 // shown as glass pieces cut along the cracks, and as a crack reaches a piece
@@ -12,6 +13,11 @@
   const shield = card.querySelector(".shield");
   const cracks = card.querySelector(".cracks");
   const shards = card.querySelector(".shards");
+  const cameo = card.querySelector(".cameo");
+  const primeWrap = cameo.querySelector(".prime-wrap");
+  const arm = cameo.querySelector(".prime-arm");
+  const hand = cameo.querySelector(".prime-hand");
+  const hi = cameo.querySelector(".prime-hi");
 
   // Everything is laid out in the card's own 500 x 400 box (it is always 5:4).
   const W = 500;
@@ -369,6 +375,58 @@
     );
   }
 
+  // ---------- Prime's cameo ----------
+  // He rises from below the card, the "HI!" bubble pops out, he waves for a
+  // moment, then ducks back down so the shield can return.
+  async function sayHi() {
+    await Promise.all(Array.from(cameo.querySelectorAll("img"), (img) => img.decode().catch(() => {})));
+    cameo.classList.add("on");
+    const up = primeWrap.animate(
+      [
+        { transform: "translateY(105%)", opacity: 0 },
+        { transform: "translateY(-3%)", opacity: 1, offset: 0.7 },
+        { transform: "translateY(0)", opacity: 1 },
+      ],
+      { duration: 620, easing: "cubic-bezier(0.2, 0.8, 0.3, 1)", fill: "forwards" }
+    );
+    await up.finished;
+    const pop = hi.animate(
+      [
+        { transform: "scale(0)" },
+        { transform: "scale(1.15)", offset: 0.7 },
+        { transform: "scale(1)" },
+      ],
+      { duration: 280, easing: "ease-out", fill: "forwards" }
+    );
+    // he waves: the forearm sways a little from the elbow while the hand
+    // swings side to side from the wrist
+    const sway = arm.animate(
+      [{ rotate: "0deg" }, { rotate: "-3deg" }, { rotate: "1.5deg" }, { rotate: "-3deg" }, { rotate: "1.5deg" }, { rotate: "0deg" }],
+      { duration: 1800, easing: "ease-in-out" }
+    );
+    const wave = hand.animate(
+      [{ rotate: "0deg" }, { rotate: "-16deg" }, { rotate: "10deg" }, { rotate: "-16deg" }, { rotate: "10deg" }, { rotate: "0deg" }],
+      { duration: 1800, easing: "ease-in-out" }
+    );
+    await pop.finished;
+    await wait(1700);
+    const unpop = hi.animate([{ transform: "scale(1)" }, { transform: "scale(0)" }], {
+      duration: 160,
+      easing: "ease-in",
+      fill: "forwards",
+    });
+    await unpop.finished;
+    // fading as he drops, so the card's edge never cuts him in a hard line
+    const down = primeWrap.animate([{ transform: "translateY(0)", opacity: 1 }, { transform: "translateY(105%)", opacity: 0 }], {
+      duration: 420,
+      easing: "cubic-bezier(0.5, 0, 0.8, 0.4)",
+      fill: "forwards",
+    });
+    await down.finished;
+    cameo.classList.remove("on");
+    for (const a of [up, pop, sway, wave, unpop, down]) a.cancel();
+  }
+
   async function run(impact) {
     busy = true;
     card.classList.add("breaking");
@@ -422,10 +480,15 @@
     card.classList.add("shattering"); // let shards fly past the card's edge
     const fade = cracks.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "forwards" });
     if (rest) rest.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" });
-    await shatter(pieces, impact);
+    const flying = shatter(pieces, impact);
+
+    // behind the flying glass, Prime pops up and says hi
+    await wait(250);
+    await sayHi();
+    await flying;
 
     // reset
-    await wait(350);
+    await wait(150);
     layer.remove();
     fade.cancel();
     cracks.style.maskImage = "";
