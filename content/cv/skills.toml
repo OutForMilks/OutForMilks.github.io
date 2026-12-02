@@ -1,0 +1,14 @@
+title = 'Technical Skills'
+labels = true  # dates are used as category names
+
+[[entry]]
+date = 'Languages'
+text = 'Python, Java, Kotlin, Go, C, C++, SQL, TypeScript'
+
+[[entry]]
+date = 'ML/NLP'
+text = 'PyTorch, Hugging Face Transformers'
+
+[[entry]]
+date = 'Technologies'
+text = 'Git, Docker, PostgreSQL, MySQL'

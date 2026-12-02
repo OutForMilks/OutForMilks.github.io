@@ -1,0 +1,52 @@
+# Numbers such as [1] point to the order of the items in publications.toml,
+# so update them whenever a publication is added or reordered.
+#
+# Bullet format: <VERB> ... <METRIC>. Bold the metric.
+# If you led the project, put that in its own first bullet.
+# Don't repeat what Publications or Other Presentations already say.
+
+[[entry]]
+date = '2025–Present'
+text = '''
+**Confusable Drug Detection in Filipino** (Undergraduate Thesis)
+
+Adviser: Nathaniel Oco · Group: [MangoCats](https://github.com/Mango-Cats)
+
+- Built the Filipino G2P model (Phonetisaurus), raising phoneme accuracy from **94.13% to 99.12%**, an **85% cut in phoneme errors**.
+- Co-built [IngatRX](https://outformilks.github.io/ingat-pre/), a live website that applies the thesis, flagging look-alike/sound-alike risk for any drug name against the Philippine FDA registry.
+
+Publications: [1], [2], [3], [5]
+'''
+
+[[entry]]
+date = 'Oct 2026–Present'
+text = '''
+**Salitag: Language Tagging and Segmentation of Taglish Words**
+
+Adviser: Nathaniel Oco
+
+- Leading [The Meeples](https://github.com/The-Meeples), a **5-member** research group from DLSU Manila and DLSU–Dasmariñas, as corresponding author.
+- Building a hand-segmented corpus of mixed Taglish words such as *nag-facebook*, and a tagger that splits them into their Filipino and English parts.
+'''
+
+[[entry]]
+date = 'May 2026–Aug 2026'
+text = '''
+**[Salo-salo](https://github.com/OutForMilks/Salo-Salo): Cross-Lingual Transfer for Filipino G2P**
+
+- Led a **4-member** team testing whether data from related languages improves Tagalog G2P.
+- Built an ensemble of **12 transformers** trained with phonologically close donor languages, reaching **98.72% phoneme accuracy** on held-out Tagalog.
+'''
+
+[[entry]]
+date = '2025–2026'
+text = '''
+**Error Checking for Tagalog and Bikol**
+
+Adviser: Nathaniel Oco
+
+- Formalized Filipino grammar errors, such as hyphen use, with regular expressions and context-free, attribute and context-sensitive grammars.
+- Implemented them in LanguageTool as grammar rules, a tagset, a dictionary and Java rules.
+
+Publications: [4]
+'''

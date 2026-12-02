@@ -1,0 +1,449 @@
+/* =========================================================
+   CV page styles
+   Layout: name + contact row, then sections with a blue
+   heading over a thin rule, and a mono date column on the left.
+   ========================================================= */
+
+:root {
+  /* colors */
+  --clr-bg:           #ffffff;
+  --clr-text:         #16233e;
+  --clr-accent:       #2957ff;
+  --clr-accent-light: #577cff;
+  --clr-accent-compl: #ffad00;
+  --clr-rule:         rgba(0, 82, 255, 0.26);
+  --clr-btn-border:   rgba(0, 82, 255, 0.26);
+
+  /* type */
+  --font-sans: 'Inter', Helvetica, Arial, sans-serif;
+  --font-mono: 'Fragment Mono', 'Courier New', monospace;
+
+  /* spacing */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+
+  --r-md: 8px;
+  --r-lg: 16px;
+
+  --t-fast: 120ms ease;
+  --t-base: 240ms ease;
+  --t-slow: 420ms ease;
+
+  /* layout */
+  --max-width:   900px;
+  --date-col:    160px;
+  --date-gap:     20px;
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-top: 7%;
+  padding-bottom: 7%;
+}
+
+::selection { background: var(--clr-accent-compl); color: var(--clr-bg); }
+
+h1, h2, h3 { margin: 0; }
+
+a {
+  color: var(--clr-accent-light);
+  text-decoration: none;
+  transition: color var(--t-fast);
+}
+a:hover { color: var(--clr-accent-compl); text-decoration: underline; }
+
+/* ---------- header ---------- */
+header { margin-bottom: var(--sp-4); }
+
+h1.name {
+  font-size: 2.2rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+h1.name strong { font-weight: 700; }
+
+.header-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-4);
+  margin: var(--sp-6) 0;
+  font-size: 0.88rem;
+}
+
+.contact-item { display: flex; align-items: center; gap: var(--sp-1); }
+.clabel { font-weight: 600; }
+
+/* ---------- sections ---------- */
+.section-row { margin-top: var(--sp-8); }
+
+.section-label { margin-bottom: var(--sp-2); }
+
+.section-label h2 {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--clr-accent-light);
+}
+
+.section-entries {
+  border-top: 1px solid var(--clr-rule);
+  padding-top: var(--sp-4);
+}
+
+/* ---------- entries ---------- */
+.entry-row {
+  display: flex;
+  margin-bottom: var(--sp-4);
+}
+
+.entry-date {
+  width: var(--date-col);
+  flex-shrink: 0;
+  text-align: right;
+  padding-right: var(--date-gap);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  padding-top: 0.15rem;
+}
+
+/* category labels (Skills) use the sans font instead of mono */
+.entry-label {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding-top: 0;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.entry-content { flex: 1; min-width: 0; }
+
+.entry-content p {
+  margin: 0 0 var(--sp-2) 0;
+  font-size: 0.92rem;
+}
+
+.entry-content .role { margin-bottom: var(--sp-1); }
+
+.entry-content ul {
+  margin: 0 0 var(--sp-2) 0;
+  padding-left: var(--sp-5);
+}
+
+.entry-content li {
+  font-size: 0.92rem;
+  margin-bottom: var(--sp-1);
+}
+
+.entry-content u { text-underline-offset: 2px; }
+
+/* short paragraph above a section's rows (e.g. "* co-first author") */
+.entry-note { margin-bottom: var(--sp-3); }
+.entry-note p { font-size: 0.85rem; }
+
+/* publications: numbered list */
+.pub-list {
+  margin: 0;
+  padding-left: var(--sp-5);
+}
+
+.pub-list li {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin-bottom: var(--sp-4);
+}
+
+.pub-list u { text-underline-offset: 2px; }
+
+/* Firefox-only print footer; hidden on screen */
+.print-footer { display: none; }
+
+/* ---------- floating buttons ---------- */
+.button-container {
+  position: fixed;
+  top: var(--sp-5);
+  right: var(--sp-5);
+  display: flex;
+  flex-direction: row-reverse;
+  gap: var(--sp-2);
+  z-index: 1000;
+}
+
+.btn {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-md);
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--clr-text);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--clr-btn-border);
+  border-top-color: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 8px 24px rgba(0, 82, 255, 0.12);
+  transition: color var(--t-base), border-color var(--t-base), box-shadow var(--t-base);
+}
+
+.btn:hover {
+  color: var(--clr-accent);
+  border-color: var(--clr-accent);
+  box-shadow: 0 10px 28px rgba(0, 82, 255, 0.18);
+  text-decoration: none;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn:focus-visible,
+.close-modal:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--clr-accent);
+  outline-offset: 2px;
+}
+
+#back-to-top { display: none; }
+#back-to-top.visible { display: inline-block; }
+
+/* ---------- contents modal ---------- */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity var(--t-slow);
+}
+.modal-overlay.open { display: flex; }
+.modal-overlay.active { opacity: 1; }
+
+.modal {
+  position: relative;
+  width: min(320px, 90vw);
+  padding: var(--sp-8);
+  background: var(--clr-bg);
+  border: 1px solid rgba(22, 35, 62, 0.18);
+  border-radius: var(--r-lg);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  animation: modalFadeIn var(--t-base) both;
+}
+
+.modal h3 { font-size: 1.1rem; }
+
+.close-modal {
+  position: absolute;
+  top: var(--sp-4);
+  right: var(--sp-5);
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--clr-text);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color var(--t-fast);
+}
+.close-modal:hover { color: var(--clr-accent-light); }
+
+.contents-list { margin-top: var(--sp-5); }
+.contents-list ol { margin: 0; padding-left: var(--sp-5); }
+.contents-list li { margin-bottom: var(--sp-2); line-height: 1.4; }
+.contents-list a { font-size: 0.88rem; }
+
+.print-list {
+  margin: var(--sp-5) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.print-list label {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: 0.88rem;
+  color: var(--clr-accent-light);
+  cursor: pointer;
+}
+
+.print-list input { accent-color: var(--clr-accent); cursor: pointer; }
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- small screens ---------- */
+@media screen and (max-width: 768px) {
+  body { padding: var(--sp-8) var(--sp-4); }
+
+  header { margin-top: var(--sp-8); } /* room for the floating buttons */
+
+  .section-row { margin-top: var(--sp-6); }
+
+  .entry-row { flex-direction: column; }
+
+  .entry-date {
+    width: 100%;
+    text-align: left;
+    padding: 0;
+    margin-bottom: var(--sp-1);
+    font-size: 0.78rem;
+  }
+
+  .entry-date:empty { display: none; }
+
+  .button-container { top: var(--sp-3); right: var(--sp-3); }
+}
+
+/* ---------- print ---------- */
+@page {
+  margin: 0.75in 1in;
+  @bottom-center {
+    content: counter(page) " of " counter(pages);
+    font-family: 'Inter', Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #666;
+  }
+}
+
+/* Firefox has no @page margin boxes, so it shows the HTML footer instead */
+@supports (-moz-appearance: none) {
+  @media print {
+    .print-footer {
+      display: block;
+      position: fixed;
+      bottom: 0.32in;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 8pt;
+      color: #555;
+    }
+  }
+}
+
+@media print {
+  .print-skip,
+  .button-container,
+  .modal-overlay { display: none !important; }
+
+  .entry-note { margin-bottom: 3pt; }
+  .entry-note p { font-size: 9pt; }
+
+  .pub-list { padding-left: 14pt; }
+  .pub-list li {
+    font-size: 10pt;
+    line-height: 1.45;
+    color: #000;
+    margin-bottom: 4pt;
+  }
+
+  body {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    color: #000;
+    background: #fff;
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+
+  a { color: #000; }
+
+  header {
+    margin-bottom: 5pt;
+    padding-bottom: 4pt;
+    border-bottom: 0.75pt solid #000;
+  }
+
+  h1.name { font-size: 20pt; color: #000; }
+
+  .header-contact {
+    gap: 2pt 10pt;
+    margin: 8pt 0;
+    font-size: 9pt;
+    color: #000;
+  }
+  .clabel { font-weight: 700; }
+
+  .section-row { margin-top: 9pt; }
+
+  .section-label {
+    break-inside: avoid;
+    break-after: avoid;
+    margin-bottom: 2pt;
+  }
+
+  .section-label h2 {
+    font-size: 12pt;
+    letter-spacing: 0.04em;
+    color: #000;
+  }
+
+  .section-entries {
+    border-top: 0.75pt solid #000;
+    padding-top: 3pt;
+  }
+
+  .entry-row {
+    margin-bottom: 5pt;
+    break-inside: avoid;
+  }
+
+  .entry-date {
+    width: 62pt;
+    padding-right: 8pt;
+    padding-top: 1pt;
+    font-size: 8.5pt;
+    color: #333;
+  }
+
+  /* a date range prints as start over end, so the column stays narrow */
+  .date-part { display: block; white-space: nowrap; }
+
+  .entry-label {
+    width: 80pt;
+    padding-top: 0;
+    font-size: 10pt;
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  .entry-content p,
+  .entry-content li {
+    font-size: 10pt;
+    line-height: 1.45;
+    color: #000;
+  }
+
+  .entry-content p { margin: 0 0 2pt 0; }
+  .entry-content ul { margin: 0; padding-left: 14pt; }
+  .entry-content li { margin-bottom: 1pt; }
+}

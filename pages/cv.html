@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stephen Borja — CV</title>
+    <meta name="description" content="CV of Stephen Borja, Computer Science student at De La Salle University." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="../styles/cv.css?v=2" />
+  </head>
+
+  <body>
+    <!-- Filled from the TOML files in /content/cv by js/cv.js.
+         To change the CV, edit those files, not this page. -->
+    <main class="container"></main>
+
+    <nav class="button-container" aria-label="Page actions">
+      <a href="../index.html" class="btn">Back Home</a>
+      <a href="#" id="back-to-top" class="btn">Back to Top</a>
+      <button type="button" id="contents-btn" class="btn">Contents</button>
+      <button type="button" id="print-btn" class="btn">Print</button>
+    </nav>
+
+    <!-- Print footer: shown only in Firefox, which can't number pages with @page -->
+    <div class="print-footer" aria-hidden="true">
+      <span class="print-footer-text"></span>
+    </div>
+
+    <div class="modal-overlay" id="contents-modal">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="contents-title">
+        <button type="button" class="close-modal" aria-label="Close">&times;</button>
+        <h3 id="contents-title">Contents</h3>
+        <div class="contents-list" id="modal-toc"></div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="print-modal">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="print-title">
+        <button type="button" class="close-modal" aria-label="Close">&times;</button>
+        <h3 id="print-title">Print</h3>
+        <div class="print-list" id="print-sections"></div>
+        <button type="button" class="btn" id="print-confirm">Print</button>
+      </div>
+    </div>
+
+    <script type="module" src="../js/cv.js"></script>
+  </body>
+</html>

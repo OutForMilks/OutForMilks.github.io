@@ -1,0 +1,47 @@
+# Header of the CV, and its sections in order.
+# "research_experience" loads content/cv/research_experience.toml.
+#
+# Inside a section's file (all optional, text is Markdown):
+#   title     : section heading (defaults to the file name)
+#   text      : a paragraph block
+#   items     : a numbered list
+#   [[entry]] : date + text rows
+#   labels    : true if the dates are category names (as in Skills)
+
+name = '**Stephen** Borja'
+sections = [
+  "about",
+  "education",
+  "publications",
+  "research_experience",
+  "other_presentations",
+  "experience",
+  "projects",
+  "skills",
+  "membership_and_involvement",
+  "collaborators",
+]
+
+[[contact]]
+label = 'E-Mail'
+value = '[stephen05mb@gmail.com](mailto:stephen05mb@gmail.com)'
+
+[[contact]]
+label = 'Webpage'
+value = '[outformilks.github.io](https://outformilks.github.io/)'
+
+[[contact]]
+label = 'ORCID'
+value = '[0009-0007-7163-9783](https://orcid.org/0009-0007-7163-9783)'
+
+[[contact]]
+label = 'Location'
+value = 'Quezon City, Metro Manila'
+
+[[contact]]
+label = 'GitHub'
+value = '[OutForMilks](https://github.com/OutForMilks)'
+
+[[contact]]
+label = 'LinkedIn'
+value = '[stephen-borja](https://www.linkedin.com/in/stephen-borja-3b43a3243/)'

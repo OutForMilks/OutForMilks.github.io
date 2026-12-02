@@ -1,0 +1,7 @@
+text = '''
+**Most language technology is built for English. I build it for the languages it leaves behind.**
+
+I work on **low-resource computational linguistics** for Philippine languages: how Filipinos spell, pronounce and mix their words, and how to make tools that understand it. That means Filipino grapheme-to-phoneme models, catching look-alike/sound-alike drug names (behind about a quarter of medication errors reported to the US FDA), and tagging Taglish words like *nag-facebook*.
+
+I do this research in two undergraduate groups advised by [Nathaniel Oco](https://scholar.google.com/citations?user=kQ_FVr4AAAAJ&hl=en): [MangoCats](https://github.com/Mango-Cats), at the DLSU Center for Language Technologies, on confusable drug names; and [The Meeples](https://github.com/The-Meeples), which I lead, on Taglish.
+'''

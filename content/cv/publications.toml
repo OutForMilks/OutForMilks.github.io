@@ -1,0 +1,11 @@
+# Numbered in this order. research_experience.toml points to these
+# numbers ([1], [2], ...), so update it whenever one is added or moved.
+
+text = '\* co-first author'
+items = [
+  '''**Filipino Phonology and Prosody in Confusable Drug Detection** (Zhean Robby Ganituen\*, Erin Gabrielle Chua\*, <u>Stephen Borja</u>\*, Gideon Chua\*, and Nathaniel Oco), 29th Conference of the Oriental COCOSDA International Committee for the Co-ordination and Standardisation of Speech Databases and Assessment Techniques (O-COCOSDA), Cebu, Philippines, 2026.''',
+  '''**Thesis Proposal: Automated Detection of Confusable Drug Names in Filipino** (Zhean Robby Ganituen, <u>Stephen Borja</u>, Erin Gabrielle Chua, Gideon Chua, Kristine Kalaw, and Nathaniel Oco), 2026 AACL-IJCNLP Student Research Workshop (SRW), Hengqin, China, 2026.''',
+  '''**Confusable Drug Detection in Filipino** (Zhean Robby Ganituen, <u>Stephen Borja</u>, Erin Gabrielle Chua, Gideon Chua, and Nathaniel Oco), AILRIC 2026, Cebu, Philippines, 2026.''',
+  '''**Case Studies On Error Checking For Tagalog and Bikol Language** (Zhean Robby Ganituen\*, <u>Stephen Borja</u>\*, Justin Ethan Ching\*, and Nathaniel Oco), 28th Conference of the Oriental COCOSDA International Committee for the Co-ordination and Standardisation of Speech Databases and Assessment Techniques (O-COCOSDA), Yogyakarta, Indonesia, 2025.''',
+  '''**Integrating Semantic and Orthographic Features for Drug Name Similarity Analysis** (Zhean Robby Ganituen\*, <u>Stephen Borja</u>\*, Erin Gabrielle Chua\*, Gideon Chua\*, and Nathaniel Oco), 28th Conference of the Oriental COCOSDA International Committee for the Co-ordination and Standardisation of Speech Databases and Assessment Techniques (O-COCOSDA), Yogyakarta, Indonesia, 2025.''',
+]

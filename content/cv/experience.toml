@@ -1,0 +1,19 @@
+# Bullet format: <VERB> ... <METRIC>. Bold the metric.
+
+[[entry]]
+date = 'Oct 2024–Sep 2026'
+text = '''
+**Tutor** | Peer Tutors Society, De La Salle University
+
+- Awarded **Best Tutor** for Formal Languages and Automata Theory.
+- Rated **10/10** by **6 tutees** in Linear Algebra, Integral Calculus, and Automata Theory.
+'''
+
+[[entry]]
+date = 'Jan 2026–Apr 2026'
+text = '''
+**Head Teaching Assistant** | Formal Languages and Automata Theory (STALGCM), De La Salle University
+
+- Led a team of **2 teaching assistants** supporting a class of **~80 students** through consultation hours.
+- Designed **5 practice exercises** and **2 exam questions**.
+'''

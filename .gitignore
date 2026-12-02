@@ -1,0 +1,9 @@
+# editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python cache, in case a local server leaves one
+__pycache__/

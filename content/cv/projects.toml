@@ -1,0 +1,25 @@
+title = 'Software and Other Projects'
+
+# Bullet format: <VERB> ... <METRIC>. Bold the metric.
+
+[[entry]]
+text = 'More of my projects are on my [GitHub](https://github.com/OutForMilks).'
+
+[[entry]]
+date = 'Sep 2025–Dec 2025'
+text = '''
+**[L-tim-C-que](https://github.com/OutForMilks/L-tim-C-que)** | Android Recipe Finder
+
+- Led a **3-member** team and shaped the app's concept.
+- Built the entire backend (TheMealDB recipe search, Firebase bookmarks and history with **offline access**) and connected it to the frontend.
+- Co-designed the frontend.
+'''
+
+[[entry]]
+date = 'May 2025–Sep 2025'
+text = '''
+**DB Poultry** | Quality Assurance
+
+- Wrote **100+ unit tests** for a Java/Kotlin poultry-farm management system, run in CI/CD on every commit to catch bugs.
+- Co-designed the PostgreSQL database and the application's features.
+'''
