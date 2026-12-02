@@ -23,9 +23,16 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html, body { margin: 0; min-height: 100%; overflow-x: hidden; }
+html, body { margin: 0; min-height: 100%; }
+html { overflow-x: hidden; }
 
 body {
+  /* Crop anything that flies off the page (the shards when the shield
+     shatters) without letting it make the page bigger. "hidden" would make
+     body its own scroll box, which grew a scrollbar mid-shatter and shifted
+     the whole layout. Browsers without "clip" fall back to "hidden". */
+  overflow-x: hidden;
+  overflow: clip;
   min-height: 100vh;
   font-family: var(--font-sans);
   color: var(--ink);
