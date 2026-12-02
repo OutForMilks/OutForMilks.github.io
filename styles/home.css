@@ -152,11 +152,10 @@ a { color: inherit; }
 }
 
 /* ---------- shield card ----------
-   Invisible at rest, so the shield sits right on the sky. Hover over it
-   and a glassy card fades in around it. The animation (shield floating,
-   flyers streaking past) is a single image, shield-flyers.webp, made at
-   the card's 5:4 shape. Click it and the glass cracks and shatters
-   (js/home.js). */
+   A glassy card around the shield, always shown; hovering lifts it a
+   little. The animation (shield floating, flyers streaking past) is a
+   single image, shield-flyers.webp, made at the card's 5:4 shape. Click
+   it and the glass cracks and shatters (js/home.js). */
 .card {
   position: relative;
   display: block;
@@ -168,21 +167,22 @@ a { color: inherit; }
   color: inherit;
   cursor: pointer;
   border-radius: 24px;
-  border: 1px solid transparent;
+  border: 1px solid rgba(255, 255, 255, 0.8);
   overflow: hidden;
-  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0));
-  transition: background 320ms ease, border-color 320ms ease, box-shadow 320ms ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.card:hover,
-.card:focus-visible {
-  border-color: rgba(255, 255, 255, 0.8);
   background:
     radial-gradient(closest-side, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0)),
     rgba(255, 255, 255, 0.32);
   box-shadow:
     0 30px 60px rgba(40, 36, 80, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: box-shadow 320ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card:hover,
+.card:focus-visible {
+  box-shadow:
+    0 34px 70px rgba(40, 36, 80, 0.22),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
