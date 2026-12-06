@@ -1,24 +1,16 @@
 /* =========================================================
-   CV page styles
-   Layout: name + contact row, then sections with a blue
-   heading over a thin rule, and a mono date column on the left.
+   CV page. Colours, type scale and the navy top bar come from
+   styles/site.css. A white page under the bar: the name and
+   section headings in Barlow Condensed, entries in Barlow,
+   dates in orange parentheses like the years on a comics
+   portfolio, with the date column on the left.
    ========================================================= */
 
 :root {
-  /* colors */
-  --clr-bg:           #ffffff;
-  --clr-text:         #16233e;
-  --clr-accent:       #2957ff;
-  --clr-accent-light: #577cff;
-  --clr-accent-compl: #ffad00;
-  --clr-rule:         rgba(0, 82, 255, 0.26);
-  --clr-btn-border:   rgba(0, 82, 255, 0.26);
+  --clr-bg:   var(--paper);
+  --clr-text: var(--navy);
+  --clr-rule: var(--navy);
 
-  /* type */
-  --font-sans: 'Inter', Helvetica, Arial, sans-serif;
-  --font-mono: 'Fragment Mono', 'Courier New', monospace;
-
-  /* spacing */
   --sp-1: 0.25rem;
   --sp-2: 0.5rem;
   --sp-3: 0.75rem;
@@ -27,55 +19,58 @@
   --sp-6: 1.5rem;
   --sp-8: 2rem;
 
-  --r-md: 8px;
-  --r-lg: 16px;
-
   --t-fast: 120ms ease;
-  --t-base: 240ms ease;
-  --t-slow: 420ms ease;
+  --t-base: 200ms ease;
+  --t-slow: 360ms ease;
 
-  /* layout */
-  --max-width:   900px;
-  --date-col:    160px;
-  --date-gap:     20px;
+  --max-width: 920px;
+  --date-col:  150px;
+  --date-gap:   24px;
 }
 
 /* ---------- base ---------- */
-*, *::before, *::after { box-sizing: border-box; }
-
 html, body { margin: 0; padding: 0; }
 
 body {
   background: var(--clr-bg);
   color: var(--clr-text);
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  line-height: 1.5;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding-top: 7%;
-  padding-bottom: 7%;
 }
 
-::selection { background: var(--clr-accent-compl); color: var(--clr-bg); }
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 56px 32px 96px;
+}
+
+strong, b { font-weight: 600; }
 
 h1, h2, h3 { margin: 0; }
 
 a {
-  color: var(--clr-accent-light);
-  text-decoration: none;
-  transition: color var(--t-fast);
+  color: var(--clr-text);
+  text-decoration: underline;
+  text-decoration-color: var(--orange-soft);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: color var(--t-fast), text-decoration-color var(--t-fast);
 }
-a:hover { color: var(--clr-accent-compl); text-decoration: underline; }
+a:hover { color: var(--orange-ink); text-decoration-color: var(--orange); }
 
-/* ---------- header ---------- */
-header { margin-bottom: var(--sp-4); }
+/* ---------- the CV's own header: name and contact row ---------- */
+.container > header { margin-bottom: var(--sp-4); }
 
 h1.name {
-  font-size: 2.2rem;
-  font-weight: 400;
-  line-height: 1.1;
+  font-family: var(--font-head);
+  font-size: var(--fs-h1);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 h1.name strong { font-weight: 700; }
 
@@ -83,35 +78,36 @@ h1.name strong { font-weight: 700; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--sp-1) var(--sp-4);
-  margin: var(--sp-6) 0;
-  font-size: 0.88rem;
+  gap: var(--sp-1) var(--sp-5);
+  margin: var(--sp-5) 0 var(--sp-6);
+  font-size: var(--fs-small);
 }
 
-.contact-item { display: flex; align-items: center; gap: var(--sp-1); }
+.contact-item { display: flex; align-items: baseline; gap: var(--sp-1); }
 .clabel { font-weight: 600; }
 
 /* ---------- sections ---------- */
-.section-row { margin-top: var(--sp-8); }
+.section-row { margin-top: 3rem; }
 
 .section-label { margin-bottom: var(--sp-2); }
 
 .section-label h2 {
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--clr-accent-light);
+  font-family: var(--font-head);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--clr-text);
 }
 
 .section-entries {
-  border-top: 1px solid var(--clr-rule);
-  padding-top: var(--sp-4);
+  border-top: 2px solid var(--clr-rule);
+  padding-top: var(--sp-5);
 }
 
 /* ---------- entries ---------- */
 .entry-row {
   display: flex;
-  margin-bottom: var(--sp-4);
+  margin-bottom: var(--sp-5);
 }
 
 .entry-date {
@@ -119,17 +115,26 @@ h1.name strong { font-weight: 700; }
   flex-shrink: 0;
   text-align: right;
   padding-right: var(--date-gap);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  line-height: 1.5;
-  padding-top: 0.15rem;
+  padding-top: 0.12rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  color: var(--orange-ink);
 }
 
-/* category labels (Skills) use the sans font instead of mono */
+/* dates sit in parentheses, like the years on the portfolio */
+.entry-date:not(.entry-label):not(:empty)::before { content: "("; }
+.entry-date:not(.entry-label):not(:empty)::after { content: ")"; }
+
+/* category labels (Skills) */
 .entry-label {
-  font-family: var(--font-sans);
-  font-size: 0.88rem;
+  font-family: var(--font-head);
+  font-size: var(--fs-h3);
   font-weight: 600;
+  line-height: 1.4;
+  color: var(--clr-text);
   padding-top: 0;
   hyphens: auto;
   -webkit-hyphens: auto;
@@ -137,10 +142,7 @@ h1.name strong { font-weight: 700; }
 
 .entry-content { flex: 1; min-width: 0; }
 
-.entry-content p {
-  margin: 0 0 var(--sp-2) 0;
-  font-size: 0.92rem;
-}
+.entry-content p { margin: 0 0 var(--sp-2) 0; }
 
 .entry-content .role { margin-bottom: var(--sp-1); }
 
@@ -149,16 +151,13 @@ h1.name strong { font-weight: 700; }
   padding-left: var(--sp-5);
 }
 
-.entry-content li {
-  font-size: 0.92rem;
-  margin-bottom: var(--sp-1);
-}
+.entry-content li { margin-bottom: var(--sp-1); }
 
 .entry-content u { text-underline-offset: 2px; }
 
 /* short paragraph above a section's rows (e.g. "* co-first author") */
 .entry-note { margin-bottom: var(--sp-3); }
-.entry-note p { font-size: 0.85rem; }
+#publications .entry-note p { font-size: var(--fs-small); }
 
 /* publications: numbered list */
 .pub-list {
@@ -166,22 +165,19 @@ h1.name strong { font-weight: 700; }
   padding-left: var(--sp-5);
 }
 
-.pub-list li {
-  font-size: 0.92rem;
-  line-height: 1.5;
-  margin-bottom: var(--sp-4);
-}
+.pub-list li { margin-bottom: var(--sp-4); }
+.pub-list li::marker { font-weight: 600; color: var(--orange-ink); }
 
 .pub-list u { text-underline-offset: 2px; }
 
 /* Firefox-only print footer; hidden on screen */
 .print-footer { display: none; }
 
-/* ---------- floating buttons ---------- */
+/* ---------- page actions: bottom right, out of the way ---------- */
 .button-container {
   position: fixed;
-  top: var(--sp-5);
   right: var(--sp-5);
+  bottom: var(--sp-5);
   display: flex;
   flex-direction: row-reverse;
   gap: var(--sp-2);
@@ -189,44 +185,48 @@ h1.name strong { font-weight: 700; }
 }
 
 .btn {
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  line-height: 1.5;
-  padding: var(--sp-2) var(--sp-3);
-  border-radius: var(--r-md);
+  min-height: 44px;
+  padding: 0 var(--sp-4);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1;
+  border-radius: var(--radius);
   white-space: nowrap;
   cursor: pointer;
   text-decoration: none;
   color: var(--clr-text);
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--clr-btn-border);
-  border-top-color: rgba(255, 255, 255, 0.97);
-  box-shadow: 0 8px 24px rgba(0, 82, 255, 0.12);
-  transition: color var(--t-base), border-color var(--t-base), box-shadow var(--t-base);
+  background: var(--clr-bg);
+  border: 2px solid var(--clr-text);
+  box-shadow: 0 6px 18px rgba(19, 33, 51, 0.14);
+  transition: color var(--t-base), background var(--t-base), border-color var(--t-base);
 }
+a.btn { display: inline-flex; align-items: center; }
 
 .btn:hover {
-  color: var(--clr-accent);
-  border-color: var(--clr-accent);
-  box-shadow: 0 10px 28px rgba(0, 82, 255, 0.18);
+  color: var(--clr-text);
+  background: var(--orange-soft);
+  border-color: var(--orange-soft);
   text-decoration: none;
 }
+
+/* the main action is solid navy */
+#print-confirm { color: var(--clr-bg); background: var(--clr-text); box-shadow: none; }
+#print-confirm:hover { color: var(--clr-text); background: var(--orange-soft); }
 
 .btn:active { transform: scale(0.97); }
 
 .btn:focus-visible,
 .close-modal:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--clr-accent);
+.container a:focus-visible {
+  outline: 2px solid var(--orange);
   outline-offset: 2px;
 }
 
 #back-to-top { display: none; }
-#back-to-top.visible { display: inline-block; }
+#back-to-top.visible { display: inline-flex; }
 
-/* ---------- contents modal ---------- */
+/* ---------- contents and print dialogs ---------- */
 .modal-overlay {
   display: none;
   position: fixed;
@@ -234,9 +234,9 @@ a:focus-visible {
   z-index: 2000;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.72);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(19, 33, 51, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   opacity: 0;
   transition: opacity var(--t-slow);
 }
@@ -245,22 +245,29 @@ a:focus-visible {
 
 .modal {
   position: relative;
-  width: min(320px, 90vw);
+  width: min(340px, 90vw);
   padding: var(--sp-8);
   background: var(--clr-bg);
-  border: 1px solid rgba(22, 35, 62, 0.18);
-  border-radius: var(--r-lg);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  border-top: 8px solid var(--sky);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 64px rgba(19, 33, 51, 0.45);
   animation: modalFadeIn var(--t-base) both;
 }
 
-.modal h3 { font-size: 1.1rem; }
+.modal h3 {
+  font-family: var(--font-head);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  line-height: 1.1;
+}
 
 .close-modal {
   position: absolute;
-  top: var(--sp-4);
-  right: var(--sp-5);
-  font-size: 1.4rem;
+  top: var(--sp-3);
+  right: var(--sp-3);
+  width: 44px;
+  height: 44px;
+  font-size: 1.5rem;
   line-height: 1;
   color: var(--clr-text);
   background: none;
@@ -269,15 +276,15 @@ a:focus-visible {
   cursor: pointer;
   transition: color var(--t-fast);
 }
-.close-modal:hover { color: var(--clr-accent-light); }
+.close-modal:hover { color: var(--orange-ink); }
 
-.contents-list { margin-top: var(--sp-5); }
+.contents-list { margin-top: var(--sp-4); }
 .contents-list ol { margin: 0; padding-left: var(--sp-5); }
 .contents-list li { margin-bottom: var(--sp-2); line-height: 1.4; }
-.contents-list a { font-size: 0.88rem; }
+.contents-list li::marker { font-weight: 600; color: var(--orange-ink); }
 
 .print-list {
-  margin: var(--sp-5) 0;
+  margin: var(--sp-4) 0 var(--sp-5);
   display: flex;
   flex-direction: column;
   gap: var(--sp-2);
@@ -287,25 +294,22 @@ a:focus-visible {
   display: flex;
   align-items: center;
   gap: var(--sp-2);
-  font-size: 0.88rem;
-  color: var(--clr-accent-light);
+  color: var(--clr-text);
   cursor: pointer;
 }
 
-.print-list input { accent-color: var(--clr-accent); cursor: pointer; }
+.print-list input { width: 18px; height: 18px; accent-color: var(--orange-ink); cursor: pointer; }
 
 @keyframes modalFadeIn {
   from { opacity: 0; transform: translateY(-10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ---------- small screens ---------- */
+/* ---------- small screens: dates above their entries ---------- */
 @media screen and (max-width: 768px) {
-  body { padding: var(--sp-8) var(--sp-4); }
+  .container { padding: 40px 20px 96px; }
 
-  header { margin-top: var(--sp-8); } /* room for the floating buttons */
-
-  .section-row { margin-top: var(--sp-6); }
+  .section-row { margin-top: 2.25rem; }
 
   .entry-row { flex-direction: column; }
 
@@ -314,12 +318,15 @@ a:focus-visible {
     text-align: left;
     padding: 0;
     margin-bottom: var(--sp-1);
-    font-size: 0.78rem;
   }
 
   .entry-date:empty { display: none; }
 
-  .button-container { top: var(--sp-3); right: var(--sp-3); }
+  .button-container { right: var(--sp-3); bottom: var(--sp-3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay, .modal, a, .btn { transition: none; animation: none; }
 }
 
 /* ---------- print ---------- */
@@ -327,7 +334,7 @@ a:focus-visible {
   margin: 0.75in 1in;
   @bottom-center {
     content: counter(page) " of " counter(pages);
-    font-family: 'Inter', Helvetica, Arial, sans-serif;
+    font-family: 'Barlow', Helvetica, Arial, sans-serif;
     font-size: 8pt;
     color: #666;
   }
@@ -365,6 +372,8 @@ a:focus-visible {
     margin-bottom: 4pt;
   }
 
+  .container { max-width: 100%; padding: 0; }
+
   body {
     max-width: 100%;
     margin: 0;
@@ -375,9 +384,10 @@ a:focus-visible {
     line-height: 1.45;
   }
 
-  a { color: #000; }
+  a { color: #000; text-decoration-color: #000; text-decoration-thickness: 0.5pt; }
+  h1.name strong { color: #000; }
 
-  header {
+  .container > header {
     margin-bottom: 5pt;
     padding-bottom: 4pt;
     border-bottom: 0.75pt solid #000;
@@ -422,8 +432,11 @@ a:focus-visible {
     padding-right: 8pt;
     padding-top: 1pt;
     font-size: 8.5pt;
+    font-weight: 400;
     color: #333;
   }
+  .entry-date::before,
+  .entry-date::after { content: none !important; }
 
   /* a date range prints as start over end, so the column stays narrow */
   .date-part { display: block; white-space: nowrap; }
@@ -431,6 +444,9 @@ a:focus-visible {
   .entry-label {
     width: 80pt;
     padding-top: 0;
+    font-family: var(--font-body);
+    text-transform: none;
+    color: #000;
     font-size: 10pt;
     font-weight: 400;
     font-style: italic;

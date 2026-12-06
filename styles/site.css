@@ -1,0 +1,123 @@
+/* =========================================================
+   Shared by every page: colours, type, and the navy top bar. Modeled on a comics artist's portfolio
+   (deenadraws.art): a plain grey bar of capital links with the
+   current one in sky blue, white pages, navy ink, an orange accent.
+
+   Type: Barlow Condensed for headings (tall and narrow, like
+   comic lettering), Barlow for everything else. One scale:
+     display  the home page's greeting
+     h1       the CV's name
+     h2       section headings
+     h3       entry titles, buttons
+     body     17px
+     small    14px: dates, labels, the bar
+   ========================================================= */
+
+:root {
+  --navy:        #132133;
+  --navy-soft:   #3a4658;
+  --sky-top:     #6fa8d6;
+  --sky:         #8cbade;
+  --sky-low:     #d6e8f5;
+  --orange:      #e58522;
+  --orange-soft: #eaab3c;
+  --orange-ink:  #a6550f; /* orange that reads as small text on white */
+  --paper:       #ffffff;
+
+  --bar:         #21252b; /* the top bar, plain grey */
+  --dusk:        #17334f; /* the sky blue, deepened: the home page's text side */
+  --dusk-deep:   #0e2236;
+  --mist:        #dcebf6; /* light text on dusk */
+
+  --font-head: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+  --font-body: 'Barlow', Helvetica, Arial, sans-serif;
+
+  --fs-display: clamp(2.75rem, 1.6rem + 4.2vw, 5rem);
+  --fs-h1:      clamp(2.25rem, 1.7rem + 2.2vw, 3.25rem);
+  --fs-h2:      1.75rem;
+  --fs-h3:      1.125rem;
+  --fs-body:    1.0625rem;
+  --fs-small:   0.875rem;
+
+  --bar-h: 64px;
+  --radius: 6px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+::selection { background: var(--orange-soft); color: var(--navy); }
+
+/* ---------- the navy top bar ---------- */
+/* the bar stays at the top as you scroll; jumps to a section stop below it */
+html { scroll-padding-top: var(--bar-h); }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bar);
+  color: var(--paper);
+}
+
+.topbar nav {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.topbar nav { min-height: var(--bar-h); display: flex; align-items: center; }
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.nav-links a {
+  display: inline-block;
+  padding: 10px 0; /* a 44px tap target */
+  color: var(--paper);
+  text-decoration: none;
+  transition: color 140ms ease;
+}
+.nav-links a:hover,
+.nav-links a[aria-current="page"] { color: var(--sky); }
+
+.nav-links a:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 2px;
+}
+
+/* ---------- footer: the same grey as the bar ---------- */
+.site-footer { background: var(--bar); color: #ffffff; }
+.site-footer .inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+}
+
+@media (max-width: 600px) {
+  .topbar nav { padding: 0 20px; }
+  .site-footer .inner { padding: 24px 20px; }
+  .nav-links { gap: 0 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-links a { transition: none; }
+}
+
+@media print {
+  .topbar, .site-footer { display: none !important; }
+}
