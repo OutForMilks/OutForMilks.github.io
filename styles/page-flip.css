@@ -1,0 +1,126 @@
+/* =========================================================
+   Page flip between the site's pages, like turning a page in
+   a book. The browser snapshots the old page and shows the
+   new one (View Transitions); these rules animate the two.
+   Browsers without cross-page view transitions just change
+   page as usual.
+
+   curl     the usual one: js/page-flip.js cuts the old page
+            into strips and curls them over like paper, from
+            the right (or from the left when going back home)
+   flat     the fallback when there are no strips:
+            forward  the old page swings away over the spine
+                     on the left, uncovering the new page
+            back     the new page swings back in over the old
+   ========================================================= */
+
+@view-transition { navigation: auto; }
+
+::view-transition-group(root) {
+  animation-duration: 850ms;
+}
+
+/* the reader looks at the middle of the screen */
+::view-transition-image-pair(root) {
+  perspective: 240vw;
+  perspective-origin: 50% 50%;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal; /* not the default cross-fade's blend */
+  transform-origin: 0 50%; /* the spine, down the left edge */
+  backface-visibility: hidden;
+}
+
+/* ---------- forward: the old page turns away ---------- */
+::view-transition-old(root) {
+  z-index: 2;
+  animation: flip-away 850ms cubic-bezier(0.45, 0, 0.65, 0.55) both;
+}
+::view-transition-new(root) {
+  z-index: 1;
+  animation: flip-uncover 850ms ease-out both;
+}
+
+/* ---------- back: the new page turns in over the old ---------- */
+html:active-view-transition-type(back)::view-transition-old(root) {
+  z-index: 1;
+  animation: flip-cover 850ms ease-in both;
+}
+html:active-view-transition-type(back)::view-transition-new(root) {
+  z-index: 2;
+  animation: flip-return 850ms cubic-bezier(0.35, 0.45, 0.55, 1) both;
+}
+
+/* ---------- curl: the page bends as it turns ----------
+   js/page-flip.js cuts the old page into strips (each snapshotted on its
+   own) and wraps them around a roll; these rules set the strips up for
+   that. The whole-page snapshot under them is hidden: the strips cover it. */
+.pf-strip {
+  position: fixed;
+  top: 0;
+  z-index: 2147483647;
+  overflow: hidden;
+  pointer-events: none;
+}
+.pf-page {
+  position: absolute;
+  top: 0;
+  contain: paint; /* the frame for anything position:fixed in the copy */
+}
+
+html:active-view-transition-type(curl)::view-transition {
+  perspective: 300vw;
+  perspective-origin: 50% 50%;
+}
+html:active-view-transition-type(curl)::view-transition-old(root) {
+  animation: none;
+  opacity: 0;
+}
+html:active-view-transition-type(curl)::view-transition-new(root) {
+  z-index: auto;
+  animation: flip-uncover-soft 1000ms ease-out both;
+}
+/* each strip is a sheet in 3D: the page on the front, paper on the back
+   (with the print showing faintly through, js/page-flip.js) */
+::view-transition-group(*.pf) {
+  transform-style: preserve-3d;
+  animation: none;
+}
+::view-transition-image-pair(*.pf) {
+  isolation: auto; /* "isolate" would flatten the 3D */
+  transform-style: preserve-3d;
+}
+::view-transition-old(*.pf),
+::view-transition-old(pf-shade) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-group(pf-shade) { animation: none; }
+
+@keyframes flip-uncover-soft {
+  from { filter: brightness(0.88); }
+  to   { filter: brightness(1); }
+}
+
+/* The page swings up toward the reader and over to the left, darkening
+   as it turns from the light; it is edge-on (gone) at 90 degrees. */
+@keyframes flip-away {
+  from { transform: rotateY(0deg);   filter: brightness(1)    drop-shadow(0 0 0 rgba(20, 20, 40, 0)); }
+  to   { transform: rotateY(-90deg); filter: brightness(0.62) drop-shadow(24px 0 28px rgba(20, 20, 40, 0.35)); }
+}
+@keyframes flip-return {
+  from { transform: rotateY(-90deg); filter: brightness(0.62) drop-shadow(24px 0 28px rgba(20, 20, 40, 0.35)); }
+  to   { transform: rotateY(0deg);   filter: brightness(1)    drop-shadow(0 0 0 rgba(20, 20, 40, 0)); }
+}
+
+/* the page underneath: in the turning page's shadow, then in the light */
+@keyframes flip-uncover {
+  from { filter: brightness(0.72); }
+  to   { filter: brightness(1); }
+}
+@keyframes flip-cover {
+  from { filter: brightness(1); }
+  to   { filter: brightness(0.72); }
+}
