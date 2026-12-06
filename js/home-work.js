@@ -1,6 +1,8 @@
 // Home page, below the hero, built from the same TOML files as the CV
 // (content/cv), so each piece of work lives in one place:
 //   Current work             research still running ("Present"), each a spread
+//   Research & publications  every paper: conference, year, title, authors,
+//                            laid out like a "latest press" page
 import { marked } from "https://cdn.jsdelivr.net/npm/marked@18.3.0/+esm";
 import { loadToml } from "./content.js";
 
@@ -106,6 +108,50 @@ function nowItem(entry, i) {
   </article>`;
 }
 
+// ---------- Research & publications ----------
+
+// "29th Conference of ... (O-COCOSDA), Cebu, Philippines" ->
+//   { short: "O-COCOSDA", place: "Cebu, Philippines" }
+function venueParts(venue) {
+  const parts = venue.split(/,\s*/);
+  const place = parts.length > 2 ? parts.slice(-2).join(", ") : "";
+  const name = parts.length > 2 ? parts.slice(0, -2).join(", ") : venue;
+  const acronym = (name.match(/\(([^)]+)\)\s*[^()]*$/) || [])[1];
+  let short;
+  if (acronym) {
+    const lead = (name.match(/\b(IEEE|ACM|[A-Z]{2,}-[A-Z]{2,})\b/) || [])[1];
+    short = lead && lead !== acronym ? `${lead} ${acronym}` : acronym;
+  } else {
+    short = name.replace(/\b\d{4}\b/, "").trim();
+  }
+  return { short, place };
+}
+
+// "**Title** (authors), venue, place, 2026." -> conference and year, title,
+// authors. A paper missing any of these is left out.
+function paperItem(item, i) {
+  const m = item.trim().match(/^\*\*(.+?)\*\*\s*\((.+?)\),\s*(.+?),\s*(\d{4})\.?$/s);
+  if (!m) return null;
+  const [, title, authors, venue, year] = m;
+  const { short } = venueParts(venue);
+  if (!short) return null;
+  return {
+    year: Number(year),
+    html: `<li class="item" id="pub-${i + 1}">
+      <p class="venue">${short} · ${year}</p>
+      <h3 class="paper-title">${inline(title)}</h3>
+      <p class="blurb"><em>${inline(authors)}</em></p>
+    </li>`,
+  };
+}
+
+function pressList(pubs) {
+  const items = (pubs.items || []).map(paperItem).filter(Boolean);
+  // newest first; papers keep their order within a year
+  items.sort((a, b) => b.year - a.year);
+  return `<ul class="press">${items.map((it) => it.html).join("")}</ul>`;
+}
+
 // ---------- start ----------
 
 // fill a part of the page; a part that isn't on the page is skipped
@@ -122,19 +168,27 @@ function failed(id, error) {
 }
 
 async function start() {
-  let research;
+  let research, pubs;
   try {
-    research = await loadToml(`${FOLDER}/research_experience.toml`);
+    [research, pubs] = await Promise.all([
+      loadToml(`${FOLDER}/research_experience.toml`),
+      loadToml(`${FOLDER}/publications.toml`),
+    ]);
   } catch (error) {
     failed("now-list", error);
+    failed("press-list", error);
   }
   if (research) {
     const entries = research.entry || [];
     const current = entries.filter((e) => /present/i.test(e.date || ""));
     show("now-list", current.map(nowItem).join(""));
+    show("press-list", pressList(pubs));
+    // the note on the authors ("* co-first author"), at the bottom right
+    const legend = document.getElementById("press-legend");
+    if (legend && pubs.text) legend.innerHTML = inline(pubs.text);
   }
 
-  // a link such as #now-2 can only be followed once the list exists
+  // a link such as #pub-3 can only be followed once the list exists
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 

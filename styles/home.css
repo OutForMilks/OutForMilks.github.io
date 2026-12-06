@@ -581,6 +581,118 @@ img.art {
   50%      { translate: 0 8px; }
 }
 
+/* ---------- Research & publications: a "latest press" page in black
+   and white, set in EB Garamond, like a printed journal ---------- */
+.press-band {
+  --serif: 'EB Garamond', Garamond, 'Times New Roman', serif;
+  --ink: #111111;
+  --ink-soft: #555555;
+  overflow: hidden;
+  padding-top: clamp(32px, 4vw, 56px); /* less air above the title */
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--serif);
+}
+.press-band a { text-decoration-color: var(--ink); text-decoration-thickness: 1px; }
+.press-band a:hover { color: var(--ink-soft); }
+
+/* the heading: "Research [quill in its inkwell] publications" */
+.press-head {
+  max-width: 1080px;
+  margin: 0 auto clamp(32px, 4vw, 48px);
+  text-align: center;
+}
+
+/* under the title: a hairline with a small diamond at its middle */
+.press-rule {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: clamp(14px, 1.8vw, 22px);
+}
+.press-rule::before,
+.press-rule::after { content: ""; flex: 1; border-top: 1px solid var(--ink); }
+.press-rule span { width: 7px; height: 7px; background: var(--ink); rotate: 45deg; }
+
+/* the legend for the author lists, at the bottom right of the section */
+.press-legend {
+  max-width: 1080px;
+  margin: clamp(32px, 4vw, 48px) auto 0;
+  text-align: right;
+  font-size: 1.0625rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.press-legend:empty { display: none; }
+.press-band .band-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2.25rem, 1.7rem + 1.9vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ink);
+}
+/* the quill stands where the "&" would, its bottle on the baseline */
+.quill-art {
+  display: inline-block;
+  height: 1.9em;
+  width: auto;
+  margin: 0 -0.32em 0 0.08em; /* the feather leans over the next word */
+  vertical-align: -0.2em;
+  mix-blend-mode: multiply; /* its white background drops out over the text */
+}
+/* on wider screens the words sit either side of the bottle, and the
+   bottle sits right over the diamond in the line below. The bottle is
+   the left half of the picture, so the margins (left 0.27em, right
+   -0.32em) put its middle at the middle of the picture's column. */
+@media (min-width: 600px) {
+  .press-band .band-title {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+  }
+  .press-band .band-title .w1 { text-align: right; }
+  .press-band .band-title .w2 { text-align: left; }
+  .press-band .band-title .w1,
+  .press-band .band-title .w2 { padding-bottom: 0.02em; }
+  .quill-art { margin: 0 -0.32em 0 0.27em; }
+}
+
+
+.press {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px 72px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+
+.item { scroll-margin-top: 24px; }
+.item:target .paper-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+/* each paper as a reference: where and when, the title, then the authors */
+.venue {
+  margin: 0 0 6px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.paper-title {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.blurb { margin: 0; font-size: 1.125rem; line-height: 1.5; color: #333; }
+.blurb p { margin: 0; }
+.blurb u { font-weight: 600; color: var(--ink); text-decoration-color: var(--ink); }
+
 /* ---------- the spreads stack: picture, then story ---------- */
 @media (max-width: 1000px) {
   .feature,
@@ -599,6 +711,8 @@ img.art {
   .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .hero-text { padding: 48px 24px; }
   .hero-art { min-height: 0; }
+  .press { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .press { gap: 40px; }
   .card {
     position: relative;
     left: auto;
