@@ -11,69 +11,121 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap"
     />
-    <link rel="stylesheet" href="styles/home.css?v=11" />
+    <link rel="stylesheet" href="styles/site.css?v=8" />
+    <link rel="stylesheet" href="styles/home.css?v=64" />
     <link rel="stylesheet" href="styles/page-flip.css?v=1" />
     <script src="js/page-flip.js?v=1"></script>
   </head>
   <body>
-    <header>
-      <nav class="site-nav" aria-label="Main">
+    <header class="topbar">
+      <nav aria-label="Main">
         <ul class="nav-links">
-          <li><a href="index.html" aria-current="page">home</a></li>
-          <li><a href="pages/cv.html#about">about</a></li>
-          <li><a href="pages/cv.html#research_experience">research</a></li>
-          <li><a href="pages/cv.html">cv</a></li>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="pages/cv.html">CV</a></li>
         </ul>
       </nav>
     </header>
 
-    <main class="hero">
-      <div class="intro">
-        <h1>Hello, I'm <span class="name">Stephen.</span></h1>
+    <main>
+      <div class="hero">
+        <section class="hero-text">
+          <div class="intro">
+            <h1>Hello, I'm <span class="name">Stephen</span></h1>
 
-        <p class="lede">
-          Computer Science student at De La Salle University. Most language
-          technology is built for English; I build it for Philippine languages.
-        </p>
+            <p class="lede">
+              <strong class="hl">Computer Science student</strong> at De La Salle University. Most language
+              technology is built for English; I build it for Philippine languages.
+            </p>
 
-        <div class="actions">
-          <a class="btn btn-primary" href="pages/cv.html">
-            View my CV
-            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-              <path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/stephen-borja-3b43a3243/">
-            LinkedIn
-          </a>
+            <div class="actions">
+              <a class="btn btn-primary" href="pages/cv.html">
+                View my CV
+                <svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a class="btn btn-ghost" href="https://www.linkedin.com/in/stephen-borja-3b43a3243/">
+                LinkedIn
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <div class="hero-art">
+          <!-- one cloud, drawn once and reused at different sizes -->
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+            <defs>
+              <symbol id="cloud" viewBox="0 0 220 110">
+                <g fill="#dbe9f5">
+                  <circle cx="62" cy="70" r="32" /><circle cx="104" cy="52" r="42" />
+                  <circle cx="150" cy="64" r="34" /><circle cx="182" cy="80" r="24" />
+                  <circle cx="34" cy="84" r="20" /><rect x="34" y="74" width="150" height="30" rx="15" />
+                </g>
+                <g fill="#ffffff">
+                  <circle cx="62" cy="64" r="30" /><circle cx="104" cy="46" r="40" />
+                  <circle cx="150" cy="58" r="32" /><circle cx="180" cy="74" r="22" />
+                  <circle cx="36" cy="78" r="18" /><rect x="36" y="68" width="146" height="28" rx="14" />
+                </g>
+              </symbol>
+            </defs>
+          </svg>
+          <div class="sky" aria-hidden="true">
+            <svg class="cloud c1" viewBox="0 0 220 110"><use href="#cloud" /></svg>
+            <svg class="cloud c2" viewBox="0 0 220 110"><use href="#cloud" /></svg>
+            <svg class="cloud c3" viewBox="0 0 220 110"><use href="#cloud" /></svg>
+            <svg class="cloud c4" viewBox="0 0 220 110"><use href="#cloud" /></svg>
+            <svg class="cloud c5" viewBox="0 0 220 110"><use href="#cloud" /></svg>
+            <svg class="cloud c6" viewBox="0 0 220 110"><use href="#cloud" /></svg>
+          </div>
+
+          <!-- click it: the glass cracks, shatters, then the shield comes back (js/home.js) -->
+          <button class="card" type="button" aria-label="Crack the shield">
+            <!-- once the shield breaks, Prime pops up behind it and says hi -->
+            <span class="cameo" aria-hidden="true">
+              <span class="prime-wrap">
+                <img class="prime" src="assets/images/prime.webp" width="864" height="1044" alt="" decoding="async" />
+                <!-- his waving arm: the forearm swings from the elbow, the hand from the wrist -->
+                <span class="prime-arm">
+                  <img class="prime-hand" src="assets/images/prime-hand.webp" width="864" height="1044" alt="" decoding="async" />
+                  <img src="assets/images/prime-arm.webp" width="864" height="1044" alt="" decoding="async" />
+                </span>
+                <img class="prime-hi" src="assets/images/prime-hi.webp" width="286" height="172" alt="" decoding="async" />
+              </span>
+            </span>
+            <!-- and one far behind it -->
+            <span class="flyers" aria-hidden="true">
+              <img class="flyer fly-c" src="assets/images/flyer.webp" width="960" height="280" alt="" />
+            </span>
+            <span class="stage">
+              <!-- the shield, sharp; it floats by CSS (styles/home.css) -->
+              <img class="shield" src="assets/images/shield-hd.webp" width="2000" height="1600" alt="" />
+              <span class="shards" aria-hidden="true"></span>
+              <svg class="cracks" viewBox="0 0 500 400" aria-hidden="true" focusable="false"></svg>
+            </span>
+            <!-- caped flyers streaking past in front of the shield -->
+            <span class="flyers" aria-hidden="true">
+              <img class="flyer fly-a" src="assets/images/flyer.webp" width="960" height="280" alt="" />
+              <img class="flyer fly-b" src="assets/images/flyer.webp" width="960" height="280" alt="" />
+            </span>
+          </button>
+
         </div>
       </div>
-
-      <!-- click it: the glass cracks, shatters, then the shield comes back (js/home.js) -->
-      <button class="card" type="button" aria-label="Crack the shield">
-        <!-- once the shield breaks, Prime pops up behind it and says hi -->
-        <span class="cameo" aria-hidden="true">
-          <span class="prime-wrap">
-            <img class="prime" src="assets/images/prime.webp" width="864" height="1044" alt="" decoding="async" />
-            <!-- his waving arm: the forearm swings from the elbow, the hand from the wrist -->
-            <span class="prime-arm">
-              <img class="prime-hand" src="assets/images/prime-hand.webp" width="864" height="1044" alt="" decoding="async" />
-              <img src="assets/images/prime-arm.webp" width="864" height="1044" alt="" decoding="async" />
-            </span>
-            <img class="prime-hi" src="assets/images/prime-hi.webp" width="286" height="172" alt="" decoding="async" />
-          </span>
-        </span>
-        <span class="stage">
-          <!-- one animated image: the shield floating, flyers streaking past -->
-          <img class="shield" src="assets/images/shield-flyers.webp" width="640" height="512" alt="" />
-          <span class="shards" aria-hidden="true"></span>
-          <svg class="cracks" viewBox="0 0 500 400" aria-hidden="true" focusable="false"></svg>
-        </span>
-      </button>
     </main>
 
-    <script src="js/home.js?v=7"></script>
+    <footer class="site-footer">
+      <div class="inner">
+        <ul class="nav-links">
+          <li><a href="pages/cv.html">CV</a></li>
+          <li><a href="https://www.linkedin.com/in/stephen-borja-3b43a3243/">LinkedIn</a></li>
+          <li><a href="https://github.com/OutForMilks">GitHub</a></li>
+          <li><a href="https://orcid.org/0009-0007-7163-9783">ORCID</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script src="js/home.js?v=8"></script>
   </body>
 </html>

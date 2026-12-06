@@ -25,7 +25,7 @@
   const FAR = 900; // far enough past any edge that outer shards reach the corners
   const SVG = "http://www.w3.org/2000/svg";
 
-  // The shield's outline in that box, matching where it sits in shield-flyers.webp.
+  // The shield's outline in that box, matching where it sits in shield-hd.webp.
   const SHIELD = [[145, 83], [357, 83], [410, 132], [251, 318], [90, 132]];
   const SHIELD_MID = [251, 185];
 
@@ -158,13 +158,13 @@
     g.appendChild(el("path", { class: "hl", d, opacity: shine }));
   }
 
-  // The shield floats, so freeze the frame it is on when it's hit, and split
-  // it in two: the solid shield (the glass that breaks) and the rest, its soft
-  // shadow and any flyer trails, which stay whole underneath. Cutting the
-  // shadow too would leave light seams in it. The glass also masks the cracks,
-  // so they never run past the shield's real edge. Returns null if the canvas
-  // can't be read (e.g. the page opened from a file); then the animated image
-  // is cut as it is and the plain outline clips the cracks.
+  // Split the shield picture in two: the solid shield (the glass that
+  // breaks) and the rest, its soft shadow, which stays whole underneath.
+  // Cutting the shadow too would leave light seams in it. The glass also
+  // masks the cracks, so they never run past the shield's real edge.
+  // Returns null if the canvas can't be read (e.g. the page opened from a
+  // file); then the picture is cut as it is and the plain outline clips
+  // the cracks.
   function freeze() {
     if (!shield.complete || !shield.naturalWidth) return null; // not loaded yet
     try {

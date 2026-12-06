@@ -1,30 +1,13 @@
 /* =========================================================
-   Home page: portfolio-style hero (intro on the left, the
-   shield on the right) over a blurred copy of the comic
-   panel's sky. Now and then, caped flyers streak past it.
+   Home page, split in two like a comics portfolio's opening:
+   the greeting on the sky at dusk on the left, day sky on the right. Clouds
+   drift across the sky, the shield floats in it and caped flyers
+   streak past now and then. Colours, type and the top bar are in
+   styles/site.css.
    ========================================================= */
 
-:root {
-  /* sampled from the panel */
-  --sky-corner: #9995ad;
-  --sky-mid:    #c0b3c5;
-  --sky-low:    #f8f4f5;
-
-  --ink:        #14233f;
-  --ink-soft:   #2c3a57;
-  --super-blue: #0047ab;
-  --red:        #c4261d;
-
-  /* IBM Plex, the type of the portfolio this layout comes from */
-  --font-sans: 'IBM Plex Sans', Helvetica, Arial, sans-serif;
-
-  --max-width: 1120px;
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-
 html, body { margin: 0; min-height: 100%; }
-html { overflow-x: hidden; }
+html { overflow-x: hidden; scroll-behavior: smooth; scroll-padding-top: var(--bar-h); } /* clear of the pinned bar */
 
 body {
   /* Crop anything that flies off the page (the shards when the shield
@@ -33,79 +16,66 @@ body {
      the whole layout. Browsers without "clip" fall back to "hidden". */
   overflow-x: hidden;
   overflow: clip;
-  min-height: 100vh;
-  font-family: var(--font-sans);
-  color: var(--ink);
-  /* the panel's sky, blurred soft; the gradient shows while it loads */
-  background:
-    url("../assets/images/sky-blur.jpg") center / cover no-repeat fixed,
-    linear-gradient(180deg, var(--sky-corner) 0%, var(--sky-mid) 38%, var(--sky-low) 82%) fixed;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  color: var(--navy);
+  background: var(--bar);
+  -webkit-font-smoothing: antialiased;
 }
 
 a { color: inherit; }
 
-/* ---------- nav ---------- */
-.site-nav {
-  position: relative;
-  z-index: 1;
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 28px 24px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 12px 24px;
-}
-
-.nav-links {
-  display: flex;
-  gap: 24px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.92rem;
-}
-
-.nav-links a {
-  text-decoration: none;
-  color: var(--ink-soft);
-  transition: color 120ms ease;
-}
-.nav-links a:hover,
-.nav-links a[aria-current="page"] { color: var(--ink); font-weight: 600; }
-
-/* ---------- hero ---------- */
+/* ---------- hero: split down the middle ----------
+   The greeting on a black panel on the left, the sky on the right,
+   each half the screen and the full height under the bar. */
 .hero {
-  position: relative;
-  max-width: var(--max-width);
-  margin: 0 auto;
-  min-height: calc(100vh - 100px);
-  padding: 24px 24px 72px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 56px;
+  min-height: calc(100vh - var(--bar-h));
+  min-height: calc(100svh - var(--bar-h));
 }
 
-.intro { position: relative; z-index: 3; }
+/* the left half is the same sky at dusk: the sky blue deepened, so
+   the two halves read as one sky, lettered in the day sky's blue */
+.hero-text {
+  display: flex;
+  align-items: center;
+  padding: 64px clamp(24px, 5vw, 80px);
+  color: var(--mist);
+  background: linear-gradient(180deg, var(--dusk-deep) 0%, var(--dusk) 100%);
+}
+
+.intro { position: relative; width: 100%; max-width: 36rem; }
 
 .hero h1 {
   margin: 0;
-  font-size: clamp(2.8rem, 6vw, 4.6rem);
+  font-family: var(--font-head);
+  font-size: clamp(3.5rem, 1rem + 6.4vw, 8rem);
   font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+  color: var(--sky);
 }
 
-.hero h1 .name { display: block; color: var(--super-blue); }
+.hero h1 .name { display: block; }
 
 .lede {
-  margin: 22px 0 0;
-  max-width: 30rem;
-  font-size: 1.05rem;
-  line-height: 1.6;
-  color: var(--ink-soft);
+  margin: 24px 0 0;
+  max-width: 28rem;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  color: var(--mist);
+}
+
+/* the key phrase, marked like a highlighter stroke in sky blue */
+.lede .hl {
+  font-weight: 600;
+  color: var(--dusk-deep);
+  background: var(--sky);
+  padding: 0.05em 0.3em;
+  border-radius: 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .actions {
@@ -119,31 +89,23 @@ a { color: inherit; }
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-height: 44px;
-  padding: 0 20px;
-  font-size: 0.95rem;
+  min-height: 46px;
+  padding: 0 22px;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
   font-weight: 600;
   text-decoration: none;
-  border-radius: 10px;
-  border: 1px solid transparent;
-  transition: background 140ms ease, color 140ms ease, transform 140ms ease;
+  border-radius: var(--radius);
+  border: 2px solid var(--sky);
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
-.btn-primary {
-  color: #ffffff;
-  background: var(--super-blue);
-  box-shadow: 0 8px 22px rgba(0, 71, 171, 0.28);
-}
-.btn-primary:hover { background: #003a8c; transform: translateY(-1px); }
+.btn-primary { color: var(--dusk-deep); background: var(--sky); }
+.btn-primary:hover { background: var(--mist); border-color: var(--mist); }
 
-.btn-ghost {
-  color: var(--ink);
-  background: rgba(255, 255, 255, 0.5);
-  border-color: rgba(20, 35, 63, 0.16);
-}
-.btn-ghost:hover { background: rgba(255, 255, 255, 0.85); transform: translateY(-1px); }
+.btn-ghost { color: var(--mist); border-color: var(--mist); background: transparent; }
+.btn-ghost:hover { color: var(--dusk-deep); background: var(--mist); }
 
-/* chevron icon */
 .btn .chev {
   width: 14px;
   height: 14px;
@@ -152,56 +114,190 @@ a { color: inherit; }
 }
 .btn:hover .chev { transform: translateX(3px); }
 
-.btn:focus-visible,
-.nav-links a:focus-visible {
-  outline: 2px solid var(--super-blue);
+.btn:focus-visible {
+  outline: 2px solid var(--mist);
   outline-offset: 3px;
 }
 
-/* ---------- shield card ----------
-   A glassy card around the shield, always shown; hovering lifts it a
-   little. The animation (shield floating, flyers streaking past) is a
-   single image, shield-flyers.webp, made at the card's 5:4 shape. Click
-   it and the glass cracks and shatters (js/home.js). */
-.card {
+/* a quiet pointer to what's further down */
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 40px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--mist);
+  text-decoration: none;
+  opacity: 0.85;
+}
+.scroll-cue svg { width: 16px; height: 16px; transition: transform 160ms ease; }
+.scroll-cue:hover { opacity: 1; }
+.scroll-cue:hover svg { transform: translateY(3px); }
+.scroll-cue:focus-visible { outline: 2px solid var(--mist); outline-offset: 3px; }
+
+/* the right half: sky, edge to edge */
+.hero-art {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky) 45%, var(--sky-low) 100%);
+}
+
+/* ---------- the sky's clouds ----------
+   Every cloud is the same drawing (#cloud in index.html) at its own size,
+   height and speed. They drift right and wrap around. */
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cloud {
+  position: absolute;
+  left: 0;
   display: block;
-  width: 100%;
+  height: auto;
+  animation: drift linear infinite;
+  will-change: transform;
+}
+.cloud.c1 { top: 6%;  width: 220px; opacity: 0.95; animation-duration: 140s; animation-delay: -20s; }
+.cloud.c2 { top: 18%; width: 140px; opacity: 0.7;  animation-duration: 190s; animation-delay: -120s; }
+.cloud.c3 { top: 34%; width: 300px; opacity: 0.85; animation-duration: 160s; animation-delay: -70s; }
+.cloud.c4 { top: 52%; width: 180px; opacity: 0.6;  animation-duration: 210s; animation-delay: -160s; }
+.cloud.c5 { top: 10%; width: 120px; opacity: 0.55; animation-duration: 230s; animation-delay: -40s; }
+.cloud.c6 { top: 44%; width: 240px; opacity: 0.75; animation-duration: 175s; animation-delay: -110s; }
+
+@keyframes drift {
+  from { transform: translateX(-340px); }
+  to   { transform: translateX(calc(100vw + 40px)); }
+  to   { transform: translateX(calc(100cqw + 40px)); }
+}
+
+/* ---------- shield panel ----------
+   Fills the right half, standing on its bottom edge. It is see-through:
+   only a soft glow, like sun behind the shield. The shield is a sharp
+   still, shield-hd.webp, made at the panel's 5:4 shape and floated by
+   CSS; the caped flyers streaking past are one sprite, flyer.webp, moved
+   by CSS. Click it and the glass cracks and shatters (js/home.js). */
+.card {
+  /* as tall as the half (only empty sky at its sides is cut off), but never
+     so tall on a narrow half that the shield itself would be cut */
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  display: block;
+  height: min(100%, 112cqw);
+  width: auto;
   aspect-ratio: 5 / 4;
   margin: 0;
   padding: 0;
   font: inherit;
   color: inherit;
   cursor: pointer;
-  border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  border: 0;
+  border-radius: 0;
   overflow: hidden;
-  background:
-    radial-gradient(closest-side, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0)),
-    rgba(255, 255, 255, 0.32);
-  box-shadow:
-    0 30px 60px rgba(40, 36, 80, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  transition: box-shadow 320ms ease;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0));
   -webkit-tap-highlight-color: transparent;
 }
 
-.card:hover,
 .card:focus-visible {
-  box-shadow:
-    0 34px 70px rgba(40, 36, 80, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-}
-
-.card:focus-visible {
-  outline: 2px solid var(--super-blue);
-  outline-offset: 4px;
+  outline: 2px solid var(--navy);
+  outline-offset: -6px;
 }
 
 .card.breaking { cursor: default; }
 
 /* while the shards fly, they may leave the card */
 .card.shattering { overflow: visible; }
+
+/* The shield floats gently, rising and settling by 8/512 of the panel
+   every 4 s, as in the old animation but smooth. It moves with
+   "translate", so the jolts js/home.js gives the stage with "transform"
+   add on top. While the shield is breaking it holds still. */
+.stage { animation: float 4s ease-in-out infinite; }
+.card.breaking .stage { animation-play-state: paused; }
+
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -1.5625%; }
+}
+
+/* ---------- caped flyers ----------
+   Three passes in a 12 s loop, as in the old animation: a big one left to
+   right, one right to left, and a small faint one behind the shield. They
+   fade out near the panel's sides and hide while the shield breaks. */
+.flyers {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+  transition: opacity 200ms ease;
+}
+.card.breaking .flyers { opacity: 0; }
+
+.flyer {
+  position: absolute;
+  left: 0;
+  display: block;
+  height: auto;
+  opacity: 0;
+  user-select: none;
+  -webkit-user-drag: none;
+  animation-duration: 12s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.flyer.fly-a {
+  width: 34%;
+  animation-name: fly-a;
+}
+
+.flyer.fly-b {
+  width: 28%;
+  scale: -1 1;
+  animation-name: fly-b;
+}
+
+.flyer.fly-c {
+  width: 18%;
+  rotate: -6deg;
+  animation-name: fly-c;
+}
+
+@keyframes fly-a {
+  0%, 8.33% { translate: -108.8% 0; top: 36.00%; opacity: 0; }
+  9.00% { opacity: 0.95; }
+  16.00% { opacity: 0.95; }
+  16.67%, 100% { translate: 302.9% 0; top: 36.00%; opacity: 0; }
+}
+
+@keyframes fly-b {
+  0%, 41.67% { translate: 378.6% 0; top: 64.00%; opacity: 0; }
+  42.37% { opacity: 0.9; }
+  49.72% { opacity: 0.9; }
+  50.42%, 100% { translate: -121.4% 0; top: 64.00%; opacity: 0; }
+}
+
+@keyframes fly-c {
+  0%, 68.33% { translate: -133.3% 0; top: 25.86%; opacity: 0; }
+  69.23% { opacity: 0.55; }
+  78.68% { opacity: 0.55; }
+  79.58%, 100% { translate: 588.9% 0; top: 12.19%; opacity: 0; }
+}
 
 .stage,
 .shards,
@@ -291,18 +387,33 @@ a { color: inherit; }
 .shards { pointer-events: none; }
 .shard { will-change: transform, opacity; }
 
-/* ---------- smaller screens: stack, shield under the intro ---------- */
+/* ---------- narrower screens: the greeting above the sky ---------- */
 @media (max-width: 880px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
-    gap: 40px;
-    padding-top: 32px;
+  /* the sky takes whatever height the greeting leaves */
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .hero-text { padding: 48px 24px; }
+  .hero-art { min-height: 0; }
+  .card {
+    position: relative;
+    left: auto;
+    translate: none;
+    width: min(100%, 640px);
+    height: auto;
   }
-  .card { max-width: 520px; width: 100%; justify-self: center; }
 }
 
-/* ---------- less motion: no hover transitions (the shield image keeps playing) ---------- */
+@media (max-width: 600px) {
+  .hero-text { padding: 40px 20px; }
+  .lede { font-size: var(--fs-body); }
+}
+
+/* ---------- less motion: the clouds hold still and buttons don't
+   animate. The shield's float and the flyers keep going, as the animated
+   picture they replace always did. ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .btn, .btn .chev, .nav-links a, .card { transition: none; }
+  .cloud { animation: none; }
+  .cloud.c1 { left: 4%; } .cloud.c2 { left: 62%; } .cloud.c3 { left: 30%; }
+  .cloud.c4 { left: 78%; } .cloud.c5 { left: 46%; } .cloud.c6 { left: 8%; }
+  .btn, .btn .chev { transition: none; }
+  html { scroll-behavior: auto; }
 }
