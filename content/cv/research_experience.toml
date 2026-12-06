@@ -13,6 +13,11 @@
 #   link, link_label              : the button under the text
 #   theme = 'ingatrx' or 'construction' : small touches (IngatRX's olive
 #                                   accent; a plain subtitle)
+#
+# Finished research can also be listed under Projects on the home page
+# (the CV page ignores these):
+#   in_projects = true
+#   language                      : the repository's main language
 
 [[entry]]
 date = '2025–Present'
@@ -49,6 +54,8 @@ Adviser: Nathaniel Oco
 
 [[entry]]
 date = 'May 2026–Aug 2026'
+in_projects = true
+language = 'Jupyter Notebook'
 text = '''
 **[Salo-salo](https://github.com/OutForMilks/Salo-Salo): Cross-Lingual Transfer for Filipino G2P**
 

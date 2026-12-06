@@ -693,6 +693,129 @@ img.art {
 .blurb p { margin: 0; }
 .blurb u { font-weight: 600; color: var(--ink); text-decoration-color: var(--ink); }
 
+/* ---------- Projects, dressed as GitHub in its dark theme: a tab bar,
+   then the projects as a repository list ---------- */
+.gh {
+  --gh-bg: #0d1117;
+  --gh-border: #30363d;
+  --gh-text: #e6edf3;
+  --gh-muted: #9198a1;
+  --gh-link: #4493f8;
+  padding: clamp(24px, 3vw, 40px) 0 clamp(40px, 5vw, 72px); /* less air around the list */
+  background: var(--gh-bg);
+  color: var(--gh-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+}
+.oi { width: 16px; height: 16px; flex: none; fill: currentColor; }
+
+.gh-tabs { border-bottom: 1px solid var(--gh-border); margin-bottom: 20px; }
+.gh-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 -1px;
+  padding: 10px 8px 12px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  border-bottom: 2px solid #f78166; /* GitHub's selected tab */
+}
+.gh-tab svg { width: 18px; height: 18px; fill: var(--gh-muted); }
+.gh-counter {
+  min-width: 22px;
+  padding: 0 7px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: center;
+  border-radius: 2em;
+  background: rgba(101, 108, 118, 0.2);
+}
+
+/* the projects as pinned-repository cards, each striped in its language's colour */
+.gh-repos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gh-repo {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px;
+  border: 1px solid var(--gh-border);
+  border-top: 3px solid var(--lang);
+  border-radius: 6px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--lang) 9%, transparent), transparent 90px);
+  transition: border-color 140ms ease, translate 140ms ease;
+}
+.gh-repo:hover { border-color: #8b949e; border-top-color: var(--lang); translate: 0 -2px; }
+.gh-name .oi { margin-right: 2px; color: var(--gh-muted); }
+.gh-owner { font-weight: 400; color: var(--gh-link); }
+.gh-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--gh-link);
+}
+.gh .gh-name a { color: var(--gh-link); text-decoration: none; }
+.gh .gh-name a:hover { color: var(--gh-link); text-decoration: underline; }
+.gh-pill {
+  margin-left: 4px;
+  padding: 0 7px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--gh-muted);
+  border: 1px solid #3d444d;
+  border-radius: 2em;
+}
+.gh-desc { margin: 4px 0 0; font-size: 0.9375rem; color: var(--gh-muted); }
+.gh-list { margin: 10px 0 0; padding-left: 1.1em; font-size: 0.875rem; line-height: 1.55; }
+.gh-list li { margin-bottom: 4px; }
+.gh-list li::marker { color: var(--gh-muted); }
+.gh-list strong { font-weight: 600; }
+.gh-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  margin: auto 0 0;
+  padding-top: 14px;
+  font-size: 0.8125rem;
+  color: var(--gh-muted);
+}
+.gh-lang, .gh-date { display: inline-flex; align-items: center; gap: 6px; }
+.gh-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(240, 246, 252, 0.1); }
+.gh a { text-decoration-color: currentColor; }
+.gh a:hover { color: var(--gh-link); }
+
+.gh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 7px 16px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 20px;
+  border: 1px solid rgba(240, 246, 252, 0.1);
+  border-radius: 6px;
+  background: #212830;
+}
+.gh a.gh-btn { color: var(--gh-text); text-decoration: none; }
+.gh a.gh-btn:hover { background: #262c36; border-color: #8b949e; color: var(--gh-text); }
+.gh a:focus-visible { outline: 2px solid #1f6feb; outline-offset: 2px; }
+
+.band-note { margin: 32px 0 0; font-size: var(--fs-body); }
+
 /* ---------- the spreads stack: picture, then story ---------- */
 @media (max-width: 1000px) {
   .feature,

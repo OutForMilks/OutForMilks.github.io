@@ -3,6 +3,7 @@
 //   Current work             research still running ("Present"), each a spread
 //   Research & publications  every paper: conference, year, title, authors,
 //                            laid out like a "latest press" page
+//   Projects                 software projects, styled like a GitHub profile
 import { marked } from "https://cdn.jsdelivr.net/npm/marked@18.3.0/+esm";
 import { loadToml } from "./content.js";
 
@@ -19,6 +20,9 @@ function outward(root) {
     a.rel = "noopener noreferrer";
   });
 }
+
+// The last year mentioned, for sorting: "May 2026–Aug 2026" -> 2026
+const lastYear = (text) => Number((String(text).match(/\d{4}/g) || [0]).pop());
 
 // One entry's Markdown, split for the layout: its bold first line becomes the
 // title (anything after it the subtitle), the short lines under it the
@@ -152,6 +156,52 @@ function pressList(pubs) {
   return `<ul class="press">${items.map((it) => it.html).join("")}</ul>`;
 }
 
+// ---------- Projects ----------
+
+// GitHub's own icons (Octicons, MIT licence)
+const ICON = {
+  repo: '<svg class="oi" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>',
+  calendar: '<svg class="oi" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.75 0a.75.75 0 0 1 .75.75V2h5V.75a.75.75 0 0 1 1.5 0V2h1.25c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 13.25 16H2.75A1.75 1.75 0 0 1 1 14.25V3.75C1 2.784 1.784 2 2.75 2H4V.75A.75.75 0 0 1 4.75 0ZM2.5 7.5v6.75c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25V7.5Zm10.75-4H2.75a.25.25 0 0 0-.25.25V6h11V3.75a.25.25 0 0 0-.25-.25Z"/></svg>',
+  github: '<svg class="oi" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>',
+};
+
+// GitHub's colour for each language
+const LANG_COLOR = { "Jupyter Notebook": "#DA5B0B", Kotlin: "#A97BFF", Java: "#b07219", Python: "#3572A5", JavaScript: "#f1e05a", "C++": "#f34b7d", TeX: "#3D6117" };
+
+// a project's parts: its name, owner (from its GitHub link), description, bullets
+function repoParts(text) {
+  let { title, subtitle, bullets } = splitEntry(text);
+  // "[Salo-salo](url): Cross-Lingual ..." -> name "Salo-salo", the rest its description
+  const named = !subtitle && title.match(/^(<a [^>]+>[^<]+<\/a>)\s*:\s*(.+)$/s);
+  if (named) [, title, subtitle] = named;
+  const owner = (title.match(/href="https:\/\/github\.com\/([^/"]+)\//) || [])[1];
+  return { title, subtitle, bullets, owner };
+}
+
+// a project as a pinned-repository card, striped in its language's colour
+function workItem({ date, text, language }) {
+  const { title, subtitle, bullets, owner } = repoParts(text);
+  const name = /<a /.test(title) ? title : `<span>${title}</span>`;
+  const isPublic = /href="https:\/\/github\.com\//.test(title);
+  const colour = LANG_COLOR[language] || "#9198a1";
+  return `<li class="gh-repo" style="--lang:${colour}">
+    <h3 class="gh-name">${ICON.repo}${owner ? `<span class="gh-owner">${owner} /</span>` : ""}${name}${isPublic ? '<span class="gh-pill">Public</span>' : ""}</h3>
+    ${subtitle ? `<p class="gh-desc">${subtitle}</p>` : ""}
+    ${bullets.length ? `<ul class="gh-list">${bullets.map((b) => `<li>${b}</li>`).join("")}</ul>` : ""}
+    <p class="gh-foot">
+      ${language ? `<span class="gh-lang"><span class="gh-dot" style="background:${colour}"></span>${language}</span>` : ""}
+      ${date ? `<span class="gh-date">${ICON.calendar}${date}</span>` : ""}
+    </p>
+  </li>`;
+}
+
+// "More of my projects are on my [GitHub](url)." becomes a GitHub button
+function moreButton(text) {
+  const href = (text.match(/\]\((https?:[^)]+)\)/) || [])[1];
+  if (!href) return `<p class="band-note">${inline(text)}</p>`;
+  return `<a class="gh-btn" href="${href}">${ICON.github}More projects on GitHub</a>`;
+}
+
 // ---------- start ----------
 
 // fill a part of the page; a part that isn't on the page is skipped
@@ -186,6 +236,24 @@ async function start() {
     // the note on the authors ("* co-first author"), at the bottom right
     const legend = document.getElementById("press-legend");
     if (legend && pubs.text) legend.innerHTML = inline(pubs.text);
+  }
+
+  try {
+    const { entry = [] } = await loadToml(`${FOLDER}/projects.toml`);
+    const fromResearch = (research?.entry || []).filter((e) => e.in_projects);
+    // newest first, by the year each ended; ties keep the file's order
+    const dated = [...fromResearch, ...entry.filter((e) => e.date)].sort((a, b) => lastYear(b.date) - lastYear(a.date));
+    const notes = entry.filter((e) => !e.date);
+    show(
+      "project-list",
+      `<ul class="gh-repos">${dated.map(workItem).join("")}</ul>` +
+        notes.map((e) => moreButton(e.text)).join("")
+    );
+    // "2+": these, and more on GitHub
+    const count = document.getElementById("project-count");
+    if (count) count.textContent = `${dated.length}${notes.length ? "+" : ""}`;
+  } catch (error) {
+    failed("project-list", error);
   }
 
   // a link such as #pub-3 can only be followed once the list exists

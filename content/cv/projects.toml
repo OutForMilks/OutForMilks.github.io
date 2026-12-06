@@ -1,12 +1,16 @@
 title = 'Software and Other Projects'
 
 # Bullet format: <VERB> ... <METRIC>. Bold the metric.
+#
+# language (optional): the repository's main language, shown with GitHub's
+# coloured dot on the home page. The CV page ignores it.
 
 [[entry]]
 text = 'More of my projects are on my [GitHub](https://github.com/OutForMilks).'
 
 [[entry]]
 date = 'Sep 2025–Dec 2025'
+language = 'Kotlin'
 text = '''
 **[L-tim-C-que](https://github.com/OutForMilks/L-tim-C-que)** | Android Recipe Finder
 
@@ -17,8 +21,9 @@ text = '''
 
 [[entry]]
 date = 'May 2025–Sep 2025'
+language = 'Kotlin'
 text = '''
-**DB Poultry** | Quality Assurance
+**[DB Poultry](https://github.com/DB-Poultry/DB-Poultry)** | Quality Assurance
 
 - Wrote **100+ unit tests** for a Java/Kotlin poultry-farm management system, run in CI/CD on every commit to catch bugs.
 - Co-designed the PostgreSQL database and the application's features.
