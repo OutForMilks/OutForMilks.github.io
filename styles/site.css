@@ -2,7 +2,8 @@
    Shared by every page: colours, type, and the top bar. Modeled on a
    comics artist's portfolio (deenadraws.art): a grey bar of capital
    links with the current one in sky blue, white pages, navy ink, an
-   orange accent. The bar and footer take IngatRX's header grey.
+   orange accent. The bar and footer take IngatRX's header grey and its
+   font, Inter.
 
    Type: Barlow Condensed for headings (tall and narrow, like
    comic lettering), Barlow for everything else. One scale:
@@ -74,10 +75,10 @@ html { scroll-padding-top: var(--bar-h); }
   margin: 0;
   padding: 0;
   list-style: none;
-  font-family: var(--font-body);
-  font-size: 1rem;
-  font-weight: 400;
-  letter-spacing: 0.02em;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; /* IngatRX's font */
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
