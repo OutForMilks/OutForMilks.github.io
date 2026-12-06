@@ -387,6 +387,212 @@ a { color: inherit; }
 .shards { pointer-events: none; }
 .shard { will-change: transform, opacity; }
 
+/* =========================================================
+   Below the first screen: the work, in full-width bands. Current
+   work, Research and Projects each have a look of their own.
+   ========================================================= */
+.band { padding: clamp(56px, 8vw, 112px) 0; }
+.band-inner { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+
+.band-white { background: var(--paper); color: var(--navy); }
+
+.band-title {
+  margin: 0 0 clamp(28px, 4vw, 48px);
+  font-family: var(--font-head);
+  font-size: clamp(2.75rem, 1.8rem + 3.4vw, 4.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+}
+
+.band a { color: inherit; text-decoration-color: var(--orange-soft); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.band a:hover { color: var(--orange-ink); }
+.band a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+.loading, .load-error { margin: 0; font-size: var(--fs-small); }
+
+/* ---------- Current work: each piece a full-width spread, a big
+   picture of the work against the page edge and the story beside it.
+   Every other spread is mirrored. ---------- */
+/* the whole section is set in Inter, IngatRX's font; the heading sits on
+   IngatRX's light theme (light grey, charcoal text) above the spreads */
+.now-band {
+  --inter: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding-top: clamp(32px, 4vw, 56px);
+  padding-bottom: 0;
+  background: #eaeaea;
+  color: #363636;
+  font-family: var(--inter);
+}
+.now-band .band-title {
+  margin-bottom: clamp(12px, 1.5vw, 20px);
+  font-family: var(--inter);
+  font-size: clamp(2.25rem, 1.6rem + 2.2vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: #262626;
+}
+
+/* "● In progress" over the heading: a live dot, pulsing like a status light */
+.now-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #666666;
+}
+.now-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #c62828;
+}
+.now-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #c62828;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .now-dot::after { animation: now-ping 1.8s ease-out infinite; }
+}
+@keyframes now-ping {
+  0%   { opacity: 0.6; scale: 1; }
+  100% { opacity: 0;   scale: 2.8; }
+}
+#now-list > .loading { padding-bottom: 48px; }
+
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
+  align-items: center;
+  scroll-margin-top: 24px;
+}
+.feature:nth-child(even) { grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); }
+.feature:nth-child(even) .feature-text { order: 1; }
+.feature:nth-child(even) .feature-art  { order: 2; }
+
+/* the picture: the work itself, no frame, flush with the page edge */
+.feature-art { padding: clamp(36px, 4vw, 56px) clamp(24px, 3vw, 48px) clamp(36px, 4vw, 56px) 0; }
+.feature:nth-child(even) .feature-art { padding: clamp(36px, 4vw, 56px) 0 clamp(36px, 4vw, 56px) clamp(24px, 3vw, 48px); }
+/* the first picture starts close under the heading */
+.feature:first-child .feature-art { padding-top: 8px; }
+img.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0 8px 8px 0;
+  box-shadow: 0 18px 40px rgba(14, 34, 54, 0.3);
+}
+.feature:nth-child(even) img.art { border-radius: 8px 0 0 8px; }
+.art-link { display: block; }
+.art-link img.art { transition: translate 180ms ease, filter 180ms ease; }
+.art-link:hover img.art { translate: 0 -4px; filter: brightness(1.08); }
+.art-link:focus-visible { outline: 3px solid var(--orange-soft); outline-offset: 4px; }
+.theme-ingatrx .art-link:focus-visible { outline-color: var(--w-accent); }
+
+/* the story */
+.feature-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 620px;
+  padding: clamp(36px, 4vw, 56px) clamp(24px, 4vw, 64px);
+}
+.feature-text h3 {
+  margin: 0;
+  font-size: clamp(2rem, 1.4rem + 1.8vw, 2.875rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+/* the subtitle, then the date under it as a small label */
+.tag { margin: 18px 0 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.4; }
+.tag-sub { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.tag-date {
+  display: block;
+  margin-top: 12px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.feature-body { max-width: 34em; margin-top: 22px; }
+.feature-body p { margin: 0 0 14px; font-size: 1rem; line-height: 1.7; }
+.feature-body strong { font-weight: 700; }
+.feature-body em { white-space: nowrap; }
+.feature-text .meta { margin-top: 4px; font-size: 0.875rem; }
+.feature-text .meta p { margin: 0; }
+.cta {
+  align-self: flex-start;
+  margin-top: 22px;
+  padding: 0.9em 1.4em;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 140ms ease;
+}
+.band a.cta { text-decoration: none; background: #262626; color: #ffffff; }  /* a spread with no theme */
+.band a.cta:hover { background: #000000; color: #ffffff; }
+
+/* every spread sits on the heading's light grey (IngatRX's light theme),
+   in charcoal text, with no rules between them */
+.now-band .feature { color: #363636; border-top: 0; }
+.now-band .feature-text h3 { color: #262626; }
+.now-band .tag-date, .now-band .feature-text .meta { color: #666666; }
+.now-band .feature-body strong { color: #262626; }
+.now-band .feature a { text-decoration-color: #9a9a9a; }
+.band.now-band .feature a:hover { color: #000000; }
+.band.now-band a.cta { background: #363636; color: #ffffff; }
+.band.now-band a.cta:hover { background: #1d1d1d; color: #ffffff; }
+
+/* the thesis keeps IngatRX's olive for its tag, links and button */
+.theme-ingatrx {
+  --w-accent: #b8bb26;
+  --w-accent-hover: #9fa21f;
+  --w-ink: #363636;
+}
+.theme-ingatrx .tag-sub { padding: 0.3em 0.6em; border-radius: 4px; background: var(--w-accent); color: var(--w-ink); }
+.now-band .theme-ingatrx a { text-decoration-color: var(--w-accent); }
+.band.now-band .theme-ingatrx a.cta { background: var(--w-accent); color: var(--w-ink); }
+.band.now-band .theme-ingatrx a.cta:hover { background: var(--w-accent-hover); color: var(--w-ink); }
+.theme-ingatrx img.art { box-shadow: 0 0 0 1px #3a3a3a, 0 18px 40px rgba(0, 0, 0, 0.28); }
+
+/* Salitag: a plain subtitle */
+.theme-construction .tag { font-size: 1.1875rem; font-weight: 600; text-wrap: balance; }
+
+/* the Salitag drawing: plastic bricks; the unfinished one bobs a little */
+.wip { width: 100%; }
+.wip-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.brick-word { font-family: var(--inter); font-weight: 800; letter-spacing: -0.02em; fill: #ffffff; fill-opacity: 0.95; }
+.brick-cap { font-family: var(--inter); font-size: 13px; font-weight: 700; letter-spacing: 0.1em; fill: #666666; }
+.brick-hover { animation: brick-hover 3s ease-in-out infinite; }
+@keyframes brick-hover {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 8px; }
+}
+
+/* ---------- the spreads stack: picture, then story ---------- */
+@media (max-width: 1000px) {
+  .feature,
+  .feature:nth-child(even) { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .feature:nth-child(even) .feature-art,
+  .feature:nth-child(even) .feature-text { order: 0; }
+  .feature-art,
+  .feature:nth-child(even) .feature-art { padding: 32px 24px 8px 0; }
+  .feature:first-child .feature-art { padding-top: 8px; }
+  .feature:nth-child(even) img.art { border-radius: 0 8px 8px 0; }
+}
+
 /* ---------- narrower screens: the greeting above the sky ---------- */
 @media (max-width: 880px) {
   /* the sky takes whatever height the greeting leaves */
@@ -404,6 +610,7 @@ a { color: inherit; }
 
 @media (max-width: 600px) {
   .hero-text { padding: 40px 20px; }
+  .band-inner { padding: 0 20px; }
   .lede { font-size: var(--fs-body); }
 }
 
@@ -414,6 +621,7 @@ a { color: inherit; }
   .cloud { animation: none; }
   .cloud.c1 { left: 4%; } .cloud.c2 { left: 62%; } .cloud.c3 { left: 30%; }
   .cloud.c4 { left: 78%; } .cloud.c5 { left: 46%; } .cloud.c6 { left: 8%; }
-  .btn, .btn .chev { transition: none; }
+  .btn, .btn .chev, .scroll-cue svg, .art-link img.art { transition: none; }
+  .brick-hover { animation: none; }
   html { scroll-behavior: auto; }
 }

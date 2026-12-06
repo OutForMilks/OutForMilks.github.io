@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap"
     />
     <link rel="stylesheet" href="styles/site.css?v=8" />
     <link rel="stylesheet" href="styles/home.css?v=64" />
@@ -23,6 +23,7 @@
       <nav aria-label="Main">
         <ul class="nav-links">
           <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="#now">Work</a></li>
           <li><a href="pages/cv.html">CV</a></li>
         </ul>
       </nav>
@@ -50,6 +51,13 @@
                 LinkedIn
               </a>
             </div>
+
+            <a class="scroll-cue" href="#now">
+              Current work, research and projects
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
           </div>
         </section>
 
@@ -113,6 +121,16 @@
 
         </div>
       </div>
+
+      <!-- below the first screen: the work, built from content/cv by js/home-work.js -->
+      <section class="band now-band" id="now" aria-labelledby="now-title">
+        <div class="band-inner">
+          <!-- a live dot: this work is still going on -->
+          <p class="now-status"><span class="now-dot" aria-hidden="true"></span>In progress</p>
+          <h2 class="band-title" id="now-title">Current work</h2>
+        </div>
+        <div id="now-list"><p class="loading band-inner">Loading…</p></div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -127,5 +145,6 @@
     </footer>
 
     <script src="js/home.js?v=8"></script>
+    <script type="module" src="js/home-work.js?v=30"></script>
   </body>
 </html>

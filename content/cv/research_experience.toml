@@ -4,9 +4,23 @@
 # Bullet format: <VERB> ... <METRIC>. Bold the metric.
 # If you led the project, put that in its own first bullet.
 # Don't repeat what Publications or Other Presentations already say.
+#
+# Entries still running ("Present") also appear under Current work on the
+# home page, each as a full-width spread. These optional fields fill it
+# (the CV page ignores them):
+#   art, art_alt                  : a big picture of the whole work
+#   figure = 'taglish'            : a drawing there instead (js/home-work.js)
+#   link, link_label              : the button under the text
+#   theme = 'ingatrx' or 'construction' : small touches (IngatRX's olive
+#                                   accent; a plain subtitle)
 
 [[entry]]
 date = '2025–Present'
+art = 'assets/images/work/ingatrx-page.webp'
+theme = 'ingatrx'
+art_alt = 'The IngatRX website: a drug name search, an empty results table, and options to customize the search'
+link = 'https://outformilks.github.io/ingat-pre/'
+link_label = 'Try IngatRX'
 text = '''
 **Confusable Drug Detection in Filipino** (Undergraduate Thesis)
 
@@ -20,6 +34,10 @@ Publications: [1], [2], [3], [5]
 
 [[entry]]
 date = 'Oct 2026–Present'
+figure = 'taglish'
+theme = 'construction'
+link = 'https://github.com/The-Meeples'
+link_label = 'The Meeples on GitHub'
 text = '''
 **Salitag: Language Tagging and Segmentation of Taglish Words**
 
