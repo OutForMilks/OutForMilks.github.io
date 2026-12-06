@@ -60,10 +60,9 @@ html { scroll-padding-top: var(--bar-h); }
   color: var(--paper);
 }
 
+/* the links start where the home page's greeting does */
 .topbar nav {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 32px;
+  padding: 0 clamp(24px, 5vw, 80px);
 }
 
 .topbar nav { min-height: var(--bar-h); display: flex; align-items: center; }
@@ -100,14 +99,17 @@ html { scroll-padding-top: var(--bar-h); }
 /* ---------- footer: the same grey as the bar ---------- */
 .site-footer { background: var(--bar); color: #ffffff; }
 .site-footer .inner {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 28px 32px;
+  padding: 28px clamp(24px, 5vw, 80px);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px 32px;
+}
+
+@media (max-width: 880px) {
+  .topbar nav { padding: 0 24px; }
+  .site-footer .inner { padding: 28px 24px; }
 }
 
 @media (max-width: 600px) {
