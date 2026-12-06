@@ -1,7 +1,8 @@
 /* =========================================================
-   Shared by every page: colours, type, and the navy top bar. Modeled on a comics artist's portfolio
-   (deenadraws.art): a plain grey bar of capital links with the
-   current one in sky blue, white pages, navy ink, an orange accent.
+   Shared by every page: colours, type, and the top bar. Modeled on a
+   comics artist's portfolio (deenadraws.art): a grey bar of capital
+   links with the current one in sky blue, white pages, navy ink, an
+   orange accent. The bar and footer take IngatRX's header grey.
 
    Type: Barlow Condensed for headings (tall and narrow, like
    comic lettering), Barlow for everything else. One scale:
@@ -24,7 +25,7 @@
   --orange-ink:  #a6550f; /* orange that reads as small text on white */
   --paper:       #ffffff;
 
-  --bar:         #21252b; /* the top bar, plain grey */
+  --bar:         #363636; /* the top bar and footer: IngatRX's header grey */
   --dusk:        #17334f; /* the sky blue, deepened: the home page's text side */
   --dusk-deep:   #0e2236;
   --mist:        #dcebf6; /* light text on dusk */
@@ -47,7 +48,7 @@
 
 ::selection { background: var(--orange-soft); color: var(--navy); }
 
-/* ---------- the navy top bar ---------- */
+/* ---------- the top bar ---------- */
 /* the bar stays at the top as you scroll; jumps to a section stop below it */
 html { scroll-padding-top: var(--bar-h); }
 .topbar {
