@@ -176,9 +176,6 @@ h1.name strong { font-weight: 700; }
 
 .pub-list u { text-underline-offset: 2px; }
 
-/* Firefox-only print footer; hidden on screen */
-.print-footer { display: none; }
-
 /* ---------- page actions: bottom right, out of the way ---------- */
 .button-container {
   position: fixed;
@@ -347,19 +344,22 @@ a.btn { display: inline-flex; align-items: center; }
   }
 }
 
-/* Firefox has no @page margin boxes, so it shows the HTML footer instead */
-@supports (-moz-appearance: none) {
-  @media print {
-    .print-footer {
-      display: block;
-      position: fixed;
-      bottom: 0.32in;
-      left: 0;
-      right: 0;
-      text-align: center;
-      font-size: 8pt;
-      color: #555;
-    }
+/* Browsers without @page margin boxes (Firefox, Safari): js/cv.js ends
+   each printed page itself with one of these, the page number at the
+   bottom of the space left on the page, centred across the text. */
+.page-end { display: none; }
+@media print {
+  .page-end { display: block; position: relative; }
+  .page-end span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    text-align: center;
+    font-family: 'Inter', Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    line-height: 12px;
+    color: #666;
   }
 }
 
