@@ -34,7 +34,7 @@ Adviser: Nathaniel Oco · Group: [MangoCats](https://github.com/Mango-Cats)
 - Built the Filipino G2P model (Phonetisaurus), raising phoneme accuracy from **94.13% to 99.12%**, an **85% cut in phoneme errors**.
 - Co-built [IngatRX](https://outformilks.github.io/ingat-pre/), a live website that applies the thesis, flagging look-alike/sound-alike risk for any drug name against the Philippine FDA registry.
 
-Publications: [1], [2], [3], [5]
+Publications: [2], [3], [4], [6]
 '''
 
 [[entry]]
@@ -61,6 +61,8 @@ text = '''
 
 - Led a **4-member** team testing whether data from related languages improves Tagalog G2P.
 - Built an ensemble of **12 transformers** trained with phonologically close donor languages, reaching **98.72% phoneme accuracy** on held-out Tagalog.
+
+Publications: [1]
 '''
 
 [[entry]]
@@ -73,5 +75,5 @@ Adviser: Nathaniel Oco
 - Formalized Filipino grammar errors, such as hyphen use, with regular expressions and context-free, attribute and context-sensitive grammars.
 - Implemented them in LanguageTool as grammar rules, a tagset, a dictionary and Java rules.
 
-Publications: [4]
+Publications: [5]
 '''

@@ -3,6 +3,7 @@
 
 text = '\* co-first author'
 items = [
+  '''**Salo-salo: Cross-Lingual Transfer for Filipino G2P** (<u>Stephen Borja</u>\*, Enrique Aragon\*, Justin Ethan Ching\*, and Erin Gabrielle Chua\*), AILRIC 2027, Cebu, Philippines, 2027.''',
   '''**Filipino Phonology and Prosody in Confusable Drug Detection** (Zhean Robby Ganituen\*, Erin Gabrielle Chua\*, <u>Stephen Borja</u>\*, Gideon Chua\*, and Nathaniel Oco), 29th Conference of the Oriental COCOSDA International Committee for the Co-ordination and Standardisation of Speech Databases and Assessment Techniques (O-COCOSDA), Cebu, Philippines, 2026.''',
   '''**Thesis Proposal: Automated Detection of Confusable Drug Names in Filipino** (Zhean Robby Ganituen, <u>Stephen Borja</u>, Erin Gabrielle Chua, Gideon Chua, Kristine Kalaw, and Nathaniel Oco), 2026 AACL-IJCNLP Student Research Workshop (SRW), Hengqin, China, 2026.''',
   '''**Confusable Drug Detection in Filipino** (Zhean Robby Ganituen, <u>Stephen Borja</u>, Erin Gabrielle Chua, Gideon Chua, and Nathaniel Oco), AILRIC 2026, Cebu, Philippines, 2026.''',
